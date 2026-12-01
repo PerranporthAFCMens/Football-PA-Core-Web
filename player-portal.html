@@ -158,7 +158,7 @@ body.player-portal #achievementDialog h3{font-size:15px;margin-top:22px;color:#e
   <div id="setupStatus" class="muted" style="margin-top:10px"></div>
 </div>
 
-<div id="app" class="hidden"><div id="previewBanner" class="card hidden" style="background:#fff7e7;border-color:#e9c878"><b>👁 Manager preview · Read-only</b><div class="muted">This is the selected player’s portal view. Voting, payments, availability and PIN changes are disabled. No player session was created.</div><a id="previewBack" class="btn secondary" style="margin-top:9px;display:inline-block;text-decoration:none" href="./players.html?view=players">← Back to players</a></div>
+<div id="app" class="hidden"><div id="previewBanner" class="card hidden" style="background:#fff7e7;border-color:#e9c878"><b>👁 Manager preview · Read-only</b><div class="muted">Full player view. You can explore every section and see the actual data. Votes, availability changes and payments will not be submitted.</div><a id="previewBack" class="btn secondary" style="margin-top:9px;display:inline-block;text-decoration:none" href="./players.html?view=players">← Back to players</a></div>
   <div class="card hero"><img id="badge" class="badge" alt="Team"><div><h1 id="name">Player Portal</h1><div id="season" class="muted"></div><div id="identity" class="identity"></div></div><div class="heroActions"><button class="iconBtn" id="changePinBtn" aria-label="Change PIN">🔢</button><button class="iconBtn" onclick="location.reload()" aria-label="Refresh">↻</button><button class="iconBtn" id="logout" aria-label="Sign out">⎋</button></div></div>
   <nav class="tabs" aria-label="Player navigation"><button class="tab active" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button><button class="tab" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7"/></svg>My Stats</button><button class="tab" data-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg>Team</button><button class="tab" data-tab="availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 3 3 5-6"/></svg>Availability</button><button class="tab" data-tab="vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>Vote</button><button class="tab" data-tab="subs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h2"/></svg>Subs</button></nav>
 <section id="home"><div id="homeBody"></div></section>
@@ -230,8 +230,9 @@ function renderSubs(){
   creditBlock+
   '<div class="'+(clear?'good':'due')+'" style="margin-top:11px"><b>'+(clear?'All clear':'Payment outstanding')+'</b>'+
   '<div class="muted" style="margin-top:4px">'+(clear?'You have no outstanding subs at present.':'You currently owe '+money(due)+' after your credit.')+'</div>'+
-  (link&&!clear?'<a class="btn purple full" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="'+esc(link)+'" target="_blank" rel="noopener">Pay '+money(due)+'</a>':'')+'</div>'+
+  (link&&!clear?(PREVIEW_MODE?'<button class="btn purple full" style="margin-top:10px" id="previewPay">Pay '+money(due)+'</button><div id="previewPayStatus" class="muted"></div>':'<a class="btn purple full" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="'+esc(link)+'" target="_blank" rel="noopener">Pay '+money(due)+'</a>'):'')+'</div>'+
   (events?'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Credit history</summary>'+events+'</details>':'');
+ if(PREVIEW_MODE&&$('previewPay'))$('previewPay').onclick=()=>{$('previewPayStatus').textContent='Preview only — no payment has been initiated.';};
 }
 function availabilityViewer(){return AVAIL?.viewer_player_id||D?.player?.id||''}
 function availabilityFixtures(){return (AVAIL?.fixtures||[]).filter(f=>!final(f)&&(!f.kick_off||new Date(f.kick_off).getTime()>Date.now()))}
@@ -262,6 +263,7 @@ async function loadAvailability(){
  AVAIL=r.data||{fixtures:[],player_stats:[]}
 }
 async function setAvailability(value,button){
+ if(PREVIEW_MODE){const st=$('availabilityStatus');if(st)st.textContent='Preview only — availability has not been changed.';return;}
  const f=availabilitySelectedFixture();if(!f)return;
  busy(button,true,'Saving…');
  const r=AUTH_MODE?await sb.rpc('set_my_fixture_availability',{p_fixture_id:f.fixture_id,p_available:value}):await sb.rpc('player_portal_set_availability',{p_token:TOKEN,p_fixture_id:f.fixture_id,p_available:value});
@@ -271,7 +273,7 @@ async function setAvailability(value,button){
 }
 function voteOptions(candidates){return '<option value="">Select player…</option>'+candidates.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')}
 function renderVote(force=false){const v=D.vote;if(!v){$('voteBody').innerHTML='<div class="empty">Voting is currently closed.</div>';return}if(v.already_voted&&!force){$('voteBody').innerHTML='<div class="good"><b>Your vote has been submitted</b><div class="muted" style="margin-top:4px">'+esc(v.title)+'</div></div><button id="editVoteInline" class="btn secondary full" style="margin-top:10px">Change my vote</button>';setTimeout(()=>{const b=$('editVoteInline');if(b)b.onclick=()=>renderVote(true)},0);return}const opts=voteOptions(v.candidates||[]);$('voteBody').innerHTML='<div class="good"><b>'+esc(v.title)+'</b><div class="muted" style="margin-top:4px">Choose three different players, then your Dick of the Day.</div></div><div class="field"><label>3 Points</label><select id="v3">'+opts+'</select></div><div class="field"><label>2 Points</label><select id="v2">'+opts+'</select></div><div class="field"><label>1 Point</label><select id="v1">'+opts+'</select></div><div class="field"><label>Dick of the Day</label><select id="vFun">'+opts+'</select></div><div class="field"><label>Reason</label><textarea id="vReason" placeholder="Reason…"></textarea></div><div class="field"><label>£3 subs paid?</label><select id="vPaid"><option value="">Select…</option><option value="true">Yes</option><option value="false">No</option></select></div><button id="submitVote" class="btn purple full" style="margin-top:12px">Submit vote</button><div id="voteStatus" class="muted" style="margin-top:9px"></div>';setTimeout(()=>{$('submitVote').onclick=submitVote},0)}
-async function submitVote(){if(!TOKEN){$('voteStatus').textContent='Player PIN session required to vote here.';return}const ids=[$('v3').value,$('v2').value,$('v1').value];if(ids.some(x=>!x)||new Set(ids).size!==3){$('voteStatus').textContent='Choose three different players for 3, 2 and 1 points.';return}const b=$('submitVote');busy(b,true,'Submitting…');const paid=$('vPaid').value;const {error}=await sb.rpc('player_portal_submit_vote',{p_token:TOKEN,p_event_id:D.vote.id,p_rank1:ids[0],p_rank2:ids[1],p_rank3:ids[2],p_fun:$('vFun').value||null,p_reason:$('vReason').value.trim()||null,p_paid_subs:paid===''?null:paid==='true'});busy(b,false);if(error){$('voteStatus').textContent=error.message;return}D.vote.already_voted=true;renderHome();$('voteOverlay').classList.remove('hidden')}
+async function submitVote(){if(PREVIEW_MODE){const st=$('voteStatus');if(st)st.textContent='Preview only — no vote has been submitted.';return;}if(!TOKEN){$('voteStatus').textContent='Player PIN session required to vote here.';return}const ids=[$('v3').value,$('v2').value,$('v1').value];if(ids.some(x=>!x)||new Set(ids).size!==3){$('voteStatus').textContent='Choose three different players for 3, 2 and 1 points.';return}const b=$('submitVote');busy(b,true,'Submitting…');const paid=$('vPaid').value;const {error}=await sb.rpc('player_portal_submit_vote',{p_token:TOKEN,p_event_id:D.vote.id,p_rank1:ids[0],p_rank2:ids[1],p_rank3:ids[2],p_fun:$('vFun').value||null,p_reason:$('vReason').value.trim()||null,p_paid_subs:paid===''?null:paid==='true'});busy(b,false);if(error){$('voteStatus').textContent=error.message;return}D.vote.already_voted=true;renderHome();$('voteOverlay').classList.remove('hidden')}
 function achievementGroups(){
  const x=D.stats||{},m=D.achievement_stats||{},p=D.player||{},t=D.team_stats||{};
  const pos=String(p.position||'').toUpperCase().split(/[^A-Z]+/);
@@ -325,7 +327,7 @@ function renderHome(){
  const unanswered=polls.find(f=>!(f.available||[]).some(p=>p.player_id===viewer)&&!(f.unavailable||[]).some(p=>p.player_id===viewer));
  const due=Number(CREDIT?.outstanding_pence??D.subs?.outstanding_pence??0);
  const action=(target,title,detail)=>'<button class="homeAction" data-home-tab="'+target+'"><span><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></span><span aria-hidden="true">›</span></button>';
- const actions=PREVIEW_MODE?'':[
+ const actions=[
  D.vote&&!D.vote.already_voted?action('vote','Cast your match votes',D.vote.title||'Voting is open'):'',
  unanswered?action('availability','Confirm your availability',unanswered.opponent||'Upcoming match'):'',
  due>0?action('subs','Outstanding subs',money(due)+' to pay'):''
@@ -336,12 +338,12 @@ function renderHome(){
  const achievementHtml=renderAchievementHome();
  const first=String(p.name||'Player').trim().split(/\s+/)[0];
  $('homeBody').innerHTML='<div class="card welcome"><h2>Welcome back, '+esc(first)+'!</h2><div class="muted">Your season. Your team.</div></div>'+
- '<div class="card matchHero"><div class="muted">NEXT MATCH</div>'+(next?'<div class="matchTeams"><div class="matchSide">'+(t.badge_url?'<img class="matchCrest" src="'+esc(t.badge_url)+'" alt="">':'<span class="matchPlaceholder">⚽</span>')+'<span>'+esc(t.name||c.name||'Your team')+'</span></div><div class="matchVs">VS</div><div class="matchSide">'+(next.opponent_badge_url?'<img class="matchCrest" src="'+esc(next.opponent_badge_url)+'" alt="">':'<span class="matchPlaceholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/></svg></span>')+'<span>'+esc(next.opponent||'Opposition')+'</span></div></div><div class="matchDate">'+esc(date)+' · '+esc(next.venue||'')+'</div>':'<h2>No upcoming match listed</h2>')+(!PREVIEW_MODE&&unanswered&&next&&(unanswered.fixture_id===(next.fixture_id||next.id))?'<button class="btn full matchCta" data-home-tab="availability">Confirm your availability</button>':'')+'</div>'+
- (actions?'<div class="card"><h2>To do</h2>'+actions+'</div>':(!PREVIEW_MODE?'<div class="card"><div class="good">No outstanding actions shown.</div></div>':''))+
+ '<div class="card matchHero"><div class="muted">NEXT MATCH</div>'+(next?'<div class="matchTeams"><div class="matchSide">'+(t.badge_url?'<img class="matchCrest" src="'+esc(t.badge_url)+'" alt="">':'<span class="matchPlaceholder">⚽</span>')+'<span>'+esc(t.name||c.name||'Your team')+'</span></div><div class="matchVs">VS</div><div class="matchSide">'+(next.opponent_badge_url?'<img class="matchCrest" src="'+esc(next.opponent_badge_url)+'" alt="">':'<span class="matchPlaceholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/></svg></span>')+'<span>'+esc(next.opponent||'Opposition')+'</span></div></div><div class="matchDate">'+esc(date)+' · '+esc(next.venue||'')+'</div>':'<h2>No upcoming match listed</h2>')+(unanswered&&next&&(unanswered.fixture_id===(next.fixture_id||next.id))?'<button class="btn full matchCta" data-home-tab="availability">Confirm your availability</button>':'')+'</div>'+
+ (actions?'<div class="card"><h2>To do</h2>'+actions+'</div>':'<div class="card"><div class="good">No outstanding actions shown.</div></div>')+
  '<div class="card"><div class="sectionHead"><h2>Your season</h2><button class="sectionLink" data-home-tab="stats">View all ›</button></div><div style="margin-top:12px">'+statsHtml(x)+'</div></div>'+
  '<div class="card"><div class="sectionHead"><h2>Team form</h2><button class="sectionLink" data-home-tab="team">Fixtures ›</button></div>'+(form?'<div class="formStrip">'+form+'</div><div class="muted">Oldest to newest · last five completed fixtures available</div>':'<div class="muted">No completed results available yet.</div>')+'</div>'+
  '<div class="card"><div class="sectionHead"><h2>Your achievements</h2><button class="sectionLink" id="openAchievements">View all ›</button></div><div class="muted" style="margin:7px 0 12px">Next milestones</div>'+achievementHtml+'</div>'+
- (!PREVIEW_MODE?'<div class="card"><button class="homeAction" data-home-tab="subs"><span><b>My subs</b><small>'+esc(due>0?money(due)+' outstanding':'All paid')+'</small></span><span>›</span></button></div>':'');
+ '<div class="card"><button class="homeAction" data-home-tab="subs"><span><b>My subs</b><small>'+esc(due>0?money(due)+' outstanding':'All paid')+'</small></span><span>›</span></button></div>';
  $('openAchievements').onclick=openAchievements;
  $('homeBody').querySelectorAll('[data-home-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.homeTab);if(b.dataset.homeTab==='availability'&&unanswered&&$('availabilityFixture')){$('availabilityFixture').value=unanswered.fixture_id;renderAvailability()}});
 }
@@ -369,17 +371,14 @@ async function loadManagerPreview(){
   const {data,error}=await sb.rpc('preview_player_portal',{p_team_id:team,p_player_id:player});
   if(error)throw error;
   if(!data?.data?.player?.id)throw new Error('Player preview was not available');
-  D=data.data;CREDIT=data.credit||null;PAY_LINK=null;AVAIL={fixtures:[],player_stats:[]};
+  D=data.data;CREDIT=data.credit||null;PAY_LINK=null;AVAIL=data.availability||{fixtures:[],player_stats:[]};
   TEAM_ID=team;
   $('previewBanner').classList.remove('hidden');
   $('previewBack').href='./players.html?view=players&team='+encodeURIComponent(team);
   $('changePinBtn').classList.add('hidden');
   $('logout').classList.add('hidden');
   render();
-  $('voteBody').innerHTML='<div class="empty">Voting is disabled in manager preview. Nothing can be submitted.</div>';
-  $('availabilityBody').innerHTML='<div class="empty">Availability changes are disabled in manager preview.</div>';
-  $('subsBody').querySelectorAll('a,button').forEach(el=>el.remove());
-  $('subsBody').querySelectorAll('input,select').forEach(el=>el.disabled=true);
+  // Preview uses the same rendering as a player, with mutation handlers guarded.
   // A manager preview must never leave the staff-authenticated view via a player-PIN link.
   const dash=$('fullDashboardLink');
   if(dash)dash.href='./dashboard.html?team='+encodeURIComponent(team);
