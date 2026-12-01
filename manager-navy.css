@@ -19,7 +19,7 @@ body.manager-navy .btn.red{background:#991b1b!important;color:#fff!important}
 body.manager-navy :is(.status.ok,.success,.paid,.count.yes,.pill.good,.pill.open,.formDot.w,.score.w,.pill.w,.avail-mini.yes.current){background:#123527!important;color:#86efac!important;border-color:#246747!important}
 body.manager-navy :is(.owed,.count.no,.pill.bad,.pill.closed,.formDot.l,.score.l,.pill.l,.avail-mini.no.current){background:#452526!important;color:#fca5a5!important;border-color:#854343!important}
 body.manager-navy :is(.claim,.pill.warn,.score.d,.pill.d,.pill.away,.publicLegacyNote){background:#392a16!important;color:#fde68a!important;border-color:#855c23!important}
-body.manager-navy :is(.count.wait,.na,.unknown,.pill.neutral,.formDot.d,.pill,.rank,.shirt,.chips span,.tg,.navOrderPos){background:#26364c!important;color:#dbeafe!important;border-color:#475569!important}
+body.manager-navy :is(.count.wait,.na,.unknown,.pill.neutral,.formDot.d,.pill:not(.good):not(.bad):not(.warn):not(.open):not(.closed):not(.w):not(.l):not(.d):not(.home):not(.away):not(.paid):not(.owed):not(.claim),.rank,.shirt,.chips span,.tg,.navOrderPos){background:#26364c!important;color:#dbeafe!important;border-color:#475569!important}
 body.manager-navy .pill.home{background:#123527!important;color:#86efac!important}
 body.manager-navy :is(.tabs,.dash-tabs){background:#101827!important;border-color:#334155!important;box-shadow:none!important}
 body.manager-navy :is(.tabs button,.tab,.dash-tab,.matchRange button,.levelButton){background:#26364c!important;color:#e2e8f0!important;border-color:#334155!important;box-shadow:none!important}
@@ -59,3 +59,27 @@ body.manager-navy :is(button,a,input,select,textarea):focus-visible{outline:2px 
 body.manager-navy iframe.pane{background:#101827}
 body.manager-navy .fpa-preview{background:#392a16!important;color:#fde68a!important;border-color:#855c23!important;box-shadow:none}
 body.manager-navy :is(.pitch,.goalPitch,.zonePitch,.slot,.goalZone,.slot-shirt){/* pitch geometry and kit colours intentionally untouched */}
+
+/* Protect the matchday action hierarchy and keep chart/pitch colours distinct. */
+body.manager-navy .btn:not(.primary):not(.secondary):not(.danger):not(.green):not(.red):not(.purple):not(.whatsapp){color:#f8fafc;background:#26364c;border-color:#475569}
+body.manager-navy .btn.purple{background:#5b42a5!important;color:#fff!important}
+body.manager-navy :is(.avail-mini,.pickerPlayer,.bench button,.batchSelect,.navMove,.dash-tab,.fixture-action){color:#e2e8f0}
+body.manager-navy .pickerPlayer.onPitch{background:#233c65!important;border-color:#60a5fa!important}
+body.manager-navy :is(.pickerState,.batchCurrent small,.matchPickerHint,.perm span,.levelButton small,.squad-status,.remember,.model-note,.row2 small,.subline,.muted2,.kv span:nth-child(odd)){color:#a8b8cc!important}
+body.manager-navy :is(.summary span,.att span,.tg,.pill:not(.open):not(.closed):not(.good):not(.bad):not(.warn):not(.w):not(.d):not(.l):not(.home):not(.away),.fixture-action,.navOrderPos){border-color:#475569}
+body.manager-navy :is(.att span,.summary span,.tg){background:#26364c;color:#e2e8f0}
+body.manager-navy .att input:checked+span{background:#1d4ed8!important;color:#fff!important}
+body.manager-navy .playerModalClose{background:#26364c;color:#f8fafc;border-color:#475569}
+body.manager-navy .pickerClose{background:#26364c!important;color:#f8fafc!important}
+body.manager-navy :is(.zoneCell,.goalZone) small{color:inherit!important}
+body.manager-navy .goalZone.sel{color:#17212b!important}
+body.manager-navy .goalZone.assistSel{color:#102033!important}
+body.manager-navy .band-track{background:repeating-linear-gradient(90deg,#26364c 0,#26364c calc(6.666% - 1px),#475569 calc(6.666% - 1px),#475569 6.666%)}
+body.manager-navy .band-dot{box-shadow:0 0 0 3px #1e293b}
+body.manager-navy .impact-axis{background:linear-gradient(90deg,#452526 0 49.7%,#475569 49.7% 50.3%,#123527 50.3% 100%)}
+body.manager-navy .signal-tag{background:#233c65}
+body.manager-navy .status.info{background:#233c65!important;color:#bfdbfe!important}
+body.manager-navy #fpaTeamSelect{background:#101827!important;color:#f8fafc!important;border-color:#475569!important}
+body.manager-navy .fpa-nav-foot button:active{background:#233c65}
+body.manager-navy .fixture-date b,body.manager-navy .mdate,body.manager-navy .ko,body.manager-navy .score:not(.w):not(.d):not(.l){color:#f8fafc}
+body.manager-navy .fpa-page .btn:disabled{opacity:.5}
