@@ -180,10 +180,19 @@ async function boot(){try{
  if(portalView){
    const teamId=qp.get('team');
    if(!teamId||!/^[0-9a-f-]{36}$/i.test(teamId))throw new Error('Open the dashboard from your Player Portal.');
-   let saved=null;
-   try{saved=JSON.parse(localStorage.getItem('fpa_portal_'+teamId)||'null')}catch{}
-   if(!saved?.token||!saved.expiresAt||saved.expiresAt<=Date.now())throw new Error('Player session expired. Return to the Player Portal and log in again.');
-   const result=await sb.rpc('player_portal_dashboard',{p_token:saved.token});
+   const previewPlayer=qp.get('preview_player');
+   let result;
+   if(previewPlayer){
+     if(!/^[0-9a-f-]{36}$/i.test(previewPlayer))throw new Error('Invalid player preview link.');
+     const {data:{session}}=await sb.auth.getSession();
+     if(!session)throw new Error('Manager session expired. Return to the Player Portal and sign in again.');
+     result=await sb.rpc('preview_player_dashboard',{p_team_id:teamId,p_player_id:previewPlayer});
+   }else{
+     let saved=null;
+     try{saved=JSON.parse(localStorage.getItem('fpa_portal_'+teamId)||'null')}catch{}
+     if(!saved?.token||!saved.expiresAt||saved.expiresAt<=Date.now())throw new Error('Player session expired. Return to the Player Portal and log in again.');
+     result=await sb.rpc('player_portal_dashboard',{p_token:saved.token});
+   }
    if(result.error)throw result.error;
    const data=result.data;
    if(!data?.team?.id||data.team.id!==teamId)throw new Error('Invalid team dashboard session');
@@ -194,7 +203,7 @@ async function boot(){try{
    nav.className='fpa-card';nav.style.cssText='padding:11px 14px';
    const back=document.createElement('a');
    back.textContent='← Back to Player Portal';
-   back.href='./player-portal.html?pin=1&team='+encodeURIComponent(teamId)+(qp.get('portal_link')?'&portal='+encodeURIComponent(qp.get('portal_link')):'');
+   back.href=previewPlayer?'/player-portal.html?team='+encodeURIComponent(teamId)+'&preview_player='+encodeURIComponent(previewPlayer)+'&tab=team':'/player-portal.html?pin=1&team='+encodeURIComponent(teamId)+(qp.get('portal_link')?'&portal='+encodeURIComponent(qp.get('portal_link')):'')+'&tab=team';
    back.style.cssText='font-weight:800;text-decoration:none;color:var(--blue)';
    nav.appendChild(back);document.getElementById('app').prepend(nav);
  }else{
