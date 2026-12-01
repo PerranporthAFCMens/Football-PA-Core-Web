@@ -118,7 +118,23 @@ body.player-portal .fpa-nav-foot{border-color:#334155}
 body.player-portal .fpa-nav-foot button{color:#e2e8f0}
 @media(max-width:380px){body.player-portal #app .tabs .tab{font-size:9px}body.player-portal #app .heroActions .iconBtn{min-width:34px;width:34px}body.player-portal .stat b{font-size:22px}}
 </style>
-</head>
+<style>
+body.player-portal .milestoneRow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #334155}
+body.player-portal .milestoneRow:last-child{border:0}
+body.player-portal .milestoneIcon{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#101827;flex:none}
+body.player-portal .milestoneIcon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+body.player-portal .milestoneContent{flex:1;min-width:0}
+body.player-portal .milestoneTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#f8fafc}
+body.player-portal .milestoneTitle span{font-size:11px;color:#a8b8cc;white-space:nowrap}
+body.player-portal .milestoneTitle .milestoneUnlocked{color:#86efac}
+body.player-portal .milestoneDetail{font-size:12px;color:#a8b8cc;margin:4px 0 6px}
+body.player-portal .milestoneTrack{height:6px;background:#334155;border-radius:99px;overflow:hidden}
+body.player-portal .milestoneTrack>div{height:100%;border-radius:99px}
+body.player-portal #achievementDialog{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:18px;padding:17px;max-height:85dvh;width:min(92vw,600px);overflow:auto}
+body.player-portal #achievementDialog::backdrop{background:#020617b8}
+body.player-portal .achievementDialogHead{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-17px;background:#1e293b;padding:8px 0;z-index:1}
+body.player-portal #achievementDialog h3{font-size:15px;margin-top:22px;color:#e2e8f0}
+</style></head>
 <body class="player-portal"><div class="wrap fpa-page">
 <div id="loading" class="card loading"><h2>Player Portal</h2><div class="muted">Loading…</div></div>
 
@@ -157,6 +173,7 @@ body.player-portal .fpa-nav-foot button{color:#e2e8f0}
 
 <div id="pinModal" class="modal hidden"><div class="modalCard"><h2>Choose your PIN</h2><div class="muted">Pick a 4-digit PIN you'll remember.</div><div class="field"><input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN"></div><div class="field"><input id="confirmPin" type="password" inputmode="numeric" maxlength="4" placeholder="Confirm PIN"></div><button id="savePin" class="btn full" style="margin-top:10px">Save my PIN</button><button id="cancelPin" class="btn secondary full" style="margin-top:8px">Cancel</button><div id="pinStatus" class="muted" style="margin-top:8px"></div></div></div>
 
+<dialog id="achievementDialog" aria-labelledby="achievementTitle"><div class="achievementDialogHead"><h2 id="achievementTitle">Your achievements</h2><button id="closeAchievements" class="btn secondary" aria-label="Close achievements">Close</button></div><div id="achievementCollection"></div></dialog>
 <script>
 const sb=FootballPAClient;
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),PERRANPORTH_SHORT_LINK=['/perranporth','/perranporth-player'].includes(location.pathname.replace(/\/$/,'').toLowerCase()),PIN_MODE=PERRANPORTH_SHORT_LINK||q.get('pin')==='1',PORTAL_TOKEN=q.get('portal')||'';
@@ -255,6 +272,51 @@ async function setAvailability(value,button){
 function voteOptions(candidates){return '<option value="">Select player…</option>'+candidates.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')}
 function renderVote(force=false){const v=D.vote;if(!v){$('voteBody').innerHTML='<div class="empty">Voting is currently closed.</div>';return}if(v.already_voted&&!force){$('voteBody').innerHTML='<div class="good"><b>Your vote has been submitted</b><div class="muted" style="margin-top:4px">'+esc(v.title)+'</div></div><button id="editVoteInline" class="btn secondary full" style="margin-top:10px">Change my vote</button>';setTimeout(()=>{const b=$('editVoteInline');if(b)b.onclick=()=>renderVote(true)},0);return}const opts=voteOptions(v.candidates||[]);$('voteBody').innerHTML='<div class="good"><b>'+esc(v.title)+'</b><div class="muted" style="margin-top:4px">Choose three different players, then your Dick of the Day.</div></div><div class="field"><label>3 Points</label><select id="v3">'+opts+'</select></div><div class="field"><label>2 Points</label><select id="v2">'+opts+'</select></div><div class="field"><label>1 Point</label><select id="v1">'+opts+'</select></div><div class="field"><label>Dick of the Day</label><select id="vFun">'+opts+'</select></div><div class="field"><label>Reason</label><textarea id="vReason" placeholder="Reason…"></textarea></div><div class="field"><label>£3 subs paid?</label><select id="vPaid"><option value="">Select…</option><option value="true">Yes</option><option value="false">No</option></select></div><button id="submitVote" class="btn purple full" style="margin-top:12px">Submit vote</button><div id="voteStatus" class="muted" style="margin-top:9px"></div>';setTimeout(()=>{$('submitVote').onclick=submitVote},0)}
 async function submitVote(){if(!TOKEN){$('voteStatus').textContent='Player PIN session required to vote here.';return}const ids=[$('v3').value,$('v2').value,$('v1').value];if(ids.some(x=>!x)||new Set(ids).size!==3){$('voteStatus').textContent='Choose three different players for 3, 2 and 1 points.';return}const b=$('submitVote');busy(b,true,'Submitting…');const paid=$('vPaid').value;const {error}=await sb.rpc('player_portal_submit_vote',{p_token:TOKEN,p_event_id:D.vote.id,p_rank1:ids[0],p_rank2:ids[1],p_rank3:ids[2],p_fun:$('vFun').value||null,p_reason:$('vReason').value.trim()||null,p_paid_subs:paid===''?null:paid==='true'});busy(b,false);if(error){$('voteStatus').textContent=error.message;return}D.vote.already_voted=true;renderHome();$('voteOverlay').classList.remove('hidden')}
+function achievementGroups(){
+ const x=D.stats||{},m=D.achievement_stats||{},p=D.player||{},t=D.team_stats||{};
+ const pos=String(p.position||'').toUpperCase().split(/[^A-Z]+/);
+ const defender=pos.some(v=>['CB','LB','RB','LWB','RWB','WB','DEF','SW','DC'].includes(v));
+ const keeper=pos.some(v=>['GK','GOALKEEPER'].includes(v));
+ const midfield=pos.some(v=>['CM','CDM','CAM','AM','DM','LM','RM','MID','MF','MC'].includes(v));
+ const forward=pos.some(v=>['ST','CF','FWD','FW','LW','RW','LF','RF','ATT'].includes(v));
+ const groups=[];
+ const add=(id,label,scope,value,levels,priority,icon,colour,unit)=>{
+  if(value==null||!Number.isFinite(Number(value)))return;
+  groups.push({id,label,scope,value:Math.max(0,Number(value)),priority,icon,colour,unit,levels:levels.map(([target,title])=>({target,title}))});
+ };
+ add('apps','Appearances','Season',x.appearances,[[1,'First Steps'],[5,'Getting Going'],[10,'Regular'],[20,'First Team Regular'],[30,'Season Stalwart']],1,'shirt','#60a5fa','appearances');
+ add('minutes','Minutes played','Season',x.minutes,[[450,'Finding Your Feet'],[900,'Engine Room'],[1800,'Marathon Man']],1,'clock','#fbbf24','minutes');
+ if(Number(t.games)>=5&&x.appearances!=null)add('reliability','Games played','Season',Math.min(100,Math.floor(Number(x.appearances)/Number(t.games)*100)),[[90,'Mr Reliable']],1,'shirt','#60a5fa','% of games');
+ add('clean','Clean sheets','Season',m.clean_sheets??x.clean_sheets,[[1,keeper?'Safe Hands':'First Clean Sheet'],[3,'Defensive Rock'],[5,keeper?'The Guardian':'The Wall'],[10,keeper?'Unbeatable':'Fortress']],defender||keeper?0:3,'shield','#34d399','clean sheets');
+ add('streak','Clean-sheet streak','Season',m.clean_sheet_streak,[[3,'Defensive Streak'],[5,'Locked Down']],defender||keeper?0:3,'shield','#34d399','consecutive clean sheets');
+ add('goals','Goals','Season',x.goals,[[1,'Off the Mark'],[5,'Sharp Shooter'],[10,'Goal Machine'],[20,'Prolific']],forward?0:3,'target','#f87171','goals');
+ add('assists','Assists','Season',x.assists,[[1,'Helping Hand'],[5,'The Provider'],[10,'Playmaker'],[20,'Creative Force']],midfield?0:forward?1:3,'handshake','#c4b5fd','assists');
+ add('hat','Goals in one game','Season',m.max_goals_in_match,[[3,'Hat-trick Hero']],forward?0:3,'target','#f87171','goals in one match');
+ add('career','Career appearances','Career',m.career_appearances,[[25,'Club Regular'],[50,'Half Century'],[75,'Club Stalwart'],[100,'Centurion'],[150,'Club Legend']],2,'trophy','#fbbf24','appearances');
+ return groups;
+}
+function achievementIcon(icon){
+ const paths={shirt:'<path d="m8 3-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',shield:'<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z"/><path d="m9 12 2 2 4-4"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',handshake:'<path d="m3 9 5-5 5 3 3-2 5 5-3 6-5 4-6-4-4-7Zm5 3 4-4 4 4m-5 4 3 3m0-6 4 4"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v5m-4 1h8"/>'};
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[icon]||paths.trophy)+'</svg>';
+}
+function achievementRow(g,l){
+ const unlocked=g.value>=l.target,progress=Math.min(100,g.value/l.target*100),value=g.unit.startsWith('%')?g.value+'%':Math.min(g.value,l.target);
+ return '<div class="milestoneRow"><div class="milestoneIcon" style="color:'+g.colour+'">'+achievementIcon(g.icon)+'</div><div class="milestoneContent"><div class="milestoneTitle"><b>'+esc(l.title)+'</b><span class="'+(unlocked?'milestoneUnlocked':'')+'">'+(unlocked?'✓ Unlocked':esc(value+' / '+l.target+(g.unit.startsWith('%')?'%':'')))+'</span></div><div class="milestoneDetail">'+esc(l.target+(g.unit.startsWith('%')?'':' ')+g.unit)+'</div><div class="milestoneTrack" role="progressbar" aria-label="'+esc(l.title)+'" aria-valuemin="0" aria-valuemax="'+l.target+'" aria-valuenow="'+Math.min(g.value,l.target)+'"><div style="width:'+progress+'%;background:'+g.colour+'"></div></div></div></div>';
+}
+function renderAchievementHome(){
+ const next=achievementGroups().filter(g=>g.priority<=1&&g.scope==='Season').map(g=>({g,l:g.levels.find(l=>l.target>g.value)})).filter(a=>a.l);
+ const byProgress=(a,b)=>b.g.value/b.l.target-a.g.value/a.l.target;
+ const relevant=next.filter(a=>a.g.priority===0).sort(byProgress),universal=next.filter(a=>a.g.priority===1).sort(byProgress);
+ const chosen=[...relevant.slice(0,1),...universal.slice(0,2)];for(const a of [...relevant,...universal])if(chosen.length<3&&!chosen.includes(a))chosen.push(a);
+ return chosen.length?chosen.map(a=>achievementRow(a.g,a.l)).join(''):'<div class="good">All your available season milestones are complete. View your collection.</div>';
+}
+function openAchievements(){
+ const groups=achievementGroups(),html=groups.flatMap(g=>g.levels.map(l=>({g,l})));
+ const unlocked=html.filter(a=>a.g.value>=a.l.target).length;
+ const section=(title,items)=>'<h3>'+esc(title)+'</h3>'+items.map(a=>achievementRow(a.g,a.l)).join('');
+ $('achievementCollection').innerHTML='<div class="muted" style="margin-bottom:12px">'+unlocked+' of '+html.length+' milestones unlocked</div>'+section('Unlocked',html.filter(a=>a.g.value>=a.l.target))+section('Season milestones',html.filter(a=>a.g.scope==='Season'&&a.g.value<a.l.target))+section('Career milestones · recorded team appearances',html.filter(a=>a.g.scope==='Career'&&a.g.value<a.l.target))+(D.achievement_stats?.career_appearances==null?'<div class="muted">Career totals are not available for this player yet.</div>':'');
+ $('achievementDialog').showModal();
+}
 function renderHome(){
  const p=D.player||{}, t=D.team||{}, c=D.club||{}, x=D.stats||{}, fixtures=D.recent_fixtures||[];
  const polls=availabilityFixtures().slice().sort((a,b)=>new Date(a.kick_off)-new Date(b.kick_off));
@@ -271,17 +333,16 @@ function renderHome(){
  const date=next?.kick_off?new Date(next.kick_off).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Date to be confirmed';
  const recent=fixtures.filter(f=>final(f)&&f.home_score!=null&&f.away_score!=null).slice().sort((a,b)=>new Date(a.kick_off)-new Date(b.kick_off)).slice(-5);
  const form=recent.map(f=>{const away=String(f.venue||'').toLowerCase()==='away',a=Number(away?f.away_score:f.home_score),b=Number(away?f.home_score:f.away_score),result=a>b?'W':a===b?'D':'L';return '<span class="formResult" style="background:'+({W:'#166534',D:'#854d0e',L:'#991b1b'}[result])+'" aria-label="'+esc(f.opponent+' '+result)+'">'+result+'</span>'}).join('');
- const goals=Number(x.goals||0),assists=Number(x.assists||0),apps=Number(x.appearances||0);
- const achievements=[['⚽','Off the Mark',goals,1,'goal'],['🎯','Goal Machine',goals,10,'goals'],['🤝','The Provider',assists,10,'assists'],['👟','Regular',apps,10,'appearances'],['🏅','Half Century',apps,50,'appearances'],['🏆','Centurion',apps,100,'appearances']];
- const achievementHtml=achievements.map(([symbol,title,value,target,label])=>'<div class="achievement '+(value>=target?'':'locked')+'"><span class="symbol">'+symbol+'</span><b>'+title+'</b>'+Math.min(value,target)+' / '+target+' '+label+'<br>'+(value>=target?'Unlocked':'In progress')+'</div>').join('');
+ const achievementHtml=renderAchievementHome();
  const first=String(p.name||'Player').trim().split(/\s+/)[0];
  $('homeBody').innerHTML='<div class="card welcome"><h2>Welcome back, '+esc(first)+'!</h2><div class="muted">Your season. Your team.</div></div>'+
  '<div class="card matchHero"><div class="muted">NEXT MATCH</div>'+(next?'<div class="matchTeams"><div class="matchSide">'+(t.badge_url?'<img class="matchCrest" src="'+esc(t.badge_url)+'" alt="">':'<span class="matchPlaceholder">⚽</span>')+'<span>'+esc(t.name||c.name||'Your team')+'</span></div><div class="matchVs">VS</div><div class="matchSide">'+(next.opponent_badge_url?'<img class="matchCrest" src="'+esc(next.opponent_badge_url)+'" alt="">':'<span class="matchPlaceholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/></svg></span>')+'<span>'+esc(next.opponent||'Opposition')+'</span></div></div><div class="matchDate">'+esc(date)+' · '+esc(next.venue||'')+'</div>':'<h2>No upcoming match listed</h2>')+(!PREVIEW_MODE&&unanswered&&next&&(unanswered.fixture_id===(next.fixture_id||next.id))?'<button class="btn full matchCta" data-home-tab="availability">Confirm your availability</button>':'')+'</div>'+
  (actions?'<div class="card"><h2>To do</h2>'+actions+'</div>':(!PREVIEW_MODE?'<div class="card"><div class="good">No outstanding actions shown.</div></div>':''))+
  '<div class="card"><div class="sectionHead"><h2>Your season</h2><button class="sectionLink" data-home-tab="stats">View all ›</button></div><div style="margin-top:12px">'+statsHtml(x)+'</div></div>'+
  '<div class="card"><div class="sectionHead"><h2>Team form</h2><button class="sectionLink" data-home-tab="team">Fixtures ›</button></div>'+(form?'<div class="formStrip">'+form+'</div><div class="muted">Oldest to newest · last five completed fixtures available</div>':'<div class="muted">No completed results available yet.</div>')+'</div>'+
- '<div class="card"><h2>Your achievements</h2><div class="muted" style="margin-bottom:10px">Current season milestones</div><div class="achievements">'+achievementHtml+'</div></div>'+
+ '<div class="card"><div class="sectionHead"><h2>Your achievements</h2><button class="sectionLink" id="openAchievements">View all ›</button></div><div class="muted" style="margin:7px 0 12px">Next milestones</div>'+achievementHtml+'</div>'+
  (!PREVIEW_MODE?'<div class="card"><button class="homeAction" data-home-tab="subs"><span><b>My subs</b><small>'+esc(due>0?money(due)+' outstanding':'All paid')+'</small></span><span>›</span></button></div>':'');
+ $('openAchievements').onclick=openAchievements;
  $('homeBody').querySelectorAll('[data-home-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.homeTab);if(b.dataset.homeTab==='availability'&&unanswered&&$('availabilityFixture')){$('availabilityFixture').value=unanswered.fixture_id;renderAvailability()}});
 }
 function render(){const p=D.player||{},t=D.team||{},c=D.club||{},fix=D.recent_fixtures||[];
@@ -331,6 +392,7 @@ $('loginBtn').onclick=loginPin;$('firstTimeBtn').onclick=()=>{const v=$('loginPl
 $('changePinBtn').onclick=()=>{$('newPin').value='';$('confirmPin').value='';$('pinStatus').textContent='';$('pinModal').classList.remove('hidden')};$('savePin').onclick=saveNewPin;$('cancelPin').onclick=()=>$('pinModal').classList.add('hidden');
 $('closeVote').onclick=()=>{$('voteOverlay').classList.add('hidden');renderVote()};$('changeVote').onclick=()=>{$('voteOverlay').classList.add('hidden');renderVote(true)};
 $('logout').onclick=async()=>{if(AUTH_MODE){await sb.auth.signOut();location.replace('./login.html');return}if(TOKEN)await sb.rpc('player_portal_logout',{p_token:TOKEN});clearSession();TOKEN='';location.reload()};
+$('closeAchievements').onclick=()=>$('achievementDialog').close();
 if(PREVIEW_MODE)loadManagerPreview();else if(PIN_MODE)startPinMode();else loadAuthMode();
 </script>
 </body></html>
