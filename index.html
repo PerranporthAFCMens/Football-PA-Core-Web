@@ -24,7 +24,7 @@
  document.title=team.title+' · Football PA';
 })();
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3f8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
 <title>Football PA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./core-client.js"></script>
@@ -35,8 +35,74 @@
 .home-shell{display:grid;gap:12px}.hero-match{padding:20px;overflow:hidden;position:relative}.hero-match:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-75px;top:-75px;background:color-mix(in srgb,var(--blue) 12%,transparent);pointer-events:none}.hero-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.hero-date{margin-top:7px;font-size:14px;color:var(--muted);font-weight:700}.hero-opponent{margin:7px 0 3px;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.02em}.hero-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.hero-pill{font-size:11px;font-weight:900;border-radius:999px;padding:7px 10px;background:#eef4fb;color:var(--blue)}.hero-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.hero-actions .btn{min-width:130px}.record-card{padding:11px 8px}.record-strip{display:grid;grid-template-columns:repeat(6,1fr)}.record-item{text-align:center;padding:7px 4px;border-left:1px solid #e7edf3}.record-item:first-child{border-left:0}.record-item b{display:block;font-size:20px;line-height:1}.record-item span{display:block;margin-top:5px;font-size:9px;font-weight:900;color:var(--muted);letter-spacing:.08em}.home-lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:12px}.home-panel{padding:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.panel-head h2{margin:0;font-size:18px}.panel-head a{font-size:12px;font-weight:800;text-decoration:none;color:var(--blue)}.match-list{display:grid}.match-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #e9eef3}.match-row:first-child{border-top:0}.match-result{font-size:18px;font-weight:900;text-align:center}.match-result small{display:block;font-size:9px;color:var(--muted);margin-top:2px}.match-row strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.match-row small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.mini-date{text-align:right;font-size:11px;color:var(--muted);font-weight:800}.team-card{display:grid;gap:12px}.team-big{font-size:34px;font-weight:900;line-height:1}.team-label{font-size:11px;color:var(--muted);font-weight:800;margin-top:4px}.empty{padding:12px 0;color:var(--muted);font-size:13px}.preview-row{margin-bottom:12px}
 @media(max-width:720px){html,body{max-width:100%;overflow-x:hidden}.fpa-page,#app,.home-shell,.home-lower,.home-panel,.record-card,.record-strip,.match-list,.match-row,.team-card{min-width:0;max-width:100%}.hero-match{padding:17px}.hero-opponent{font-size:25px;overflow-wrap:anywhere}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .btn{width:100%;min-width:0}.home-lower{grid-template-columns:minmax(0,1fr)}.record-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.record-item{border-top:1px solid #e7edf3}.record-item:nth-child(-n+3){border-top:0}.record-item:nth-child(4){border-left:0}.record-item b{font-size:18px}.record-item span{font-size:8px}.home-panel{padding:14px;overflow:hidden}.match-row{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.match-row>div{min-width:0}.match-row strong{font-size:13px}.mini-date{font-size:10px;white-space:nowrap}.fpa-preview{overflow-wrap:anywhere}}
 </style>
+<style id="manager-navy-home-theme">
+/* Scoped manager home theme: no shared stylesheet or behaviour changes. */
+body.manager-home{--ink:#f8fafc;--muted:#a8b8cc;--line:#334155;--bg:#101827;--card:#1e293b;--fpa-ink:#f8fafc;--fpa-muted:#a8b8cc;--fpa-line:#334155;--fpa-card:#1e293b;--fpa-bg:#101827;--fpa-surface:#1e293b;--fpa-surface-soft:#101827;--fpa-line-soft:#334155;background:#101827!important;color:#f8fafc!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;min-height:100dvh;color-scheme:dark}
+body.manager-home .fpa-page{width:min(100% - 24px,960px)!important;max-width:960px!important;padding:12px 0 18px!important}
+body.manager-home .home-shell{gap:12px!important}
+body.manager-home .fpa-card{background:#1e293b!important;border:1px solid #334155!important;border-radius:16px!important;box-shadow:none!important;transform:none!important}
+body.manager-home .fpa-card:before{display:none!important}
+body.manager-home .fpa-page h1,body.manager-home .fpa-page h2,body.manager-home .fpa-page h3{color:#f8fafc!important}
+body.manager-home .fpa-page h2:after{display:none!important}
+body.manager-home .home-section-title h2,body.manager-home .panel-head h2{font-size:17px!important;letter-spacing:-.02em!important}
+body.manager-home .home-section-title span,body.manager-home .fpa-muted,body.manager-home .empty,body.manager-home .match-row small,body.manager-home .mini-date{color:#a8b8cc!important}
+body.manager-home .hero-match{min-height:0!important;padding:18px!important;background:linear-gradient(135deg,#1d4ed8,color-mix(in srgb,var(--fpa-primary,#1357a6) 45%,#172554))!important;border:0!important;gap:0}
+body.manager-home .hero-match:before,body.manager-home .hero-match:after{display:none!important}
+body.manager-home .hero-match .hero-kicker{background:transparent!important;padding:0;color:#dbeafe!important;font-size:11px;font-weight:800;letter-spacing:.12em!important}
+body.manager-home .hero-date{color:#dbeafe!important;font-size:13px!important;margin-top:9px}
+body.manager-home .hero-opponent{color:#fff!important;font-size:clamp(24px,6vw,36px)!important;line-height:1.1;letter-spacing:-.035em;margin:6px 0;text-wrap:pretty}
+body.manager-home .hero-meta{gap:6px;margin-top:9px}
+body.manager-home .hero-pill{background:#ffffff1f!important;border:1px solid #ffffff35!important;color:#fff!important;font-size:10px!important;padding:6px 9px!important}
+body.manager-home .hero-actions{margin-top:14px}
+body.manager-home .hero-actions .btn{width:100%;min-width:0;min-height:46px!important;padding:10px 15px!important;background:#fff!important;color:#1e40af!important;border:0!important;box-shadow:none!important;font-size:15px!important;font-weight:750}
+body.manager-home .record-card{padding:14px!important;box-shadow:none!important}
+body.manager-home .record-strip{gap:7px!important}
+body.manager-home .record-item:nth-child(n){background:#101827!important;border:1px solid #334155!important;border-radius:11px;padding:10px 4px!important;box-shadow:none}
+body.manager-home .record-item b{font-size:24px!important;font-weight:750;color:#f8fafc;letter-spacing:-.035em}
+body.manager-home .record-item span{color:#a8b8cc;font-size:10px!important}
+body.manager-home .quick-actions{gap:8px!important}
+body.manager-home .home-shortcut{background:#1e293b!important;border:1px solid #334155!important;box-shadow:none!important;border-radius:14px;min-height:68px!important;color:#f8fafc;padding:10px;gap:10px}
+body.manager-home .home-shortcut:before{display:none}
+body.manager-home .home-shortcut .shortcut-icon{background:#233c65!important;border:0!important;color:#93c5fd!important;border-radius:12px!important;width:40px!important;height:40px!important;flex-basis:40px!important;box-shadow:none!important}
+body.manager-home .shortcut-copy b{font-size:14px!important;overflow-wrap:anywhere}
+body.manager-home .shortcut-copy small{color:#a8b8cc!important;font-size:11px}
+body.manager-home .shortcut-arrow{background:transparent;border:0;color:#93c5fd;width:20px;height:28px;flex:none}
+body.manager-home .home-panel{padding:14px!important;box-shadow:none!important}
+body.manager-home .match-row:nth-child(n){background:transparent;border-bottom:1px solid #334155!important;border-radius:0!important;margin:0;padding:10px 0!important;cursor:pointer}
+body.manager-home .match-row:last-child{border-bottom:0!important}
+body.manager-home .match-row:hover{background:#26354b}
+body.manager-home .match-result{background:#233c65;color:#bfdbfe;box-shadow:none;border-radius:10px;min-width:62px!important;width:62px}
+body.manager-home .match-row{grid-template-columns:62px minmax(0,1fr) auto!important}
+body.manager-home .match-row strong{color:#f8fafc}
+body.manager-home .match-row .result-score{font-size:19px!important}
+body.manager-home .fpa-preview{background:#392a16!important;border-color:#855c23!important;color:#fde68a!important;box-shadow:none}
+body.manager-home #fixtureNotice{background:#233c65!important;border-color:#475b8c!important;color:#dbeafe!important}
+body.manager-home #fixtureNotice a,body.manager-home #exitPreview{color:#93c5fd!important}
+body.manager-home .fpa-app-head{background:#101827!important;border-bottom:1px solid #334155!important;box-shadow:none!important;min-height:70px;padding:10px 14px;color:#f8fafc!important}
+body.manager-home .fpa-app-head-club{font-size:17px}
+body.manager-home .fpa-app-head-team{color:#a8b8cc;opacity:1}
+body.manager-home .fpa-nav-btn{background:#1e293b;border:1px solid #334155;box-shadow:none;color:#f8fafc;border-radius:12px}
+body.manager-home .fpa-nav-btn:before{background:linear-gradient(#e2e8f0 0 0) 0 0/100% 2px no-repeat,linear-gradient(#e2e8f0 0 0) 0 7px/72% 2px no-repeat,linear-gradient(#e2e8f0 0 0) 0 14px/100% 2px no-repeat}
+body.manager-home .fpa-nav{background:#1e293b;color:#f8fafc;border-color:#334155}
+body.manager-home .fpa-nav-head{background:#101827;color:#f8fafc}
+body.manager-home .fpa-nav-section{color:#a8b8cc}
+body.manager-home .fpa-nav-links a{color:#e2e8f0}
+body.manager-home .fpa-nav-links a.active,body.manager-home .fpa-nav-links a:hover{background:#233c65;color:#bfdbfe;box-shadow:none}
+body.manager-home .fpa-nav-links a.active:before{background:#60a5fa}
+body.manager-home .fpa-nav-ico,body.manager-home .fpa-nav-links a.active .fpa-nav-ico{background:#101827;color:#93c5fd}
+body.manager-home .fpa-nav-foot{border-color:#334155}
+body.manager-home .fpa-nav-foot button{color:#e2e8f0}
+body.manager-home .fpa-nav-foot button:before{background:#101827;color:#93c5fd}
+body.manager-home #fpaTeamSelect{background:#101827!important;color:#f8fafc!important;border-color:#475569!important}
+body.manager-home .fpa-brand-foot{color:#a8b8cc;padding:16px 12px calc(18px + env(safe-area-inset-bottom))}
+body.manager-home .fpa-brand-foot img{filter:brightness(0) invert(1);opacity:.85}
+body.manager-home button:focus-visible,body.manager-home a:focus-visible,body.manager-home select:focus-visible{outline:2px solid #93c5fd!important;outline-offset:3px}
+@media(max-width:720px){body.manager-home .hero-match{padding:16px!important}body.manager-home .quick-actions{grid-template-columns:1fr 1fr!important}body.manager-home .shortcut-copy small{display:none}body.manager-home .home-shortcut{min-height:64px!important}body.manager-home .record-item b{font-size:23px!important}}
+@media(max-width:350px){body.manager-home .quick-actions{grid-template-columns:1fr!important}body.manager-home .shortcut-copy small{display:block}}
+@media(prefers-reduced-motion:reduce){body.manager-home .fpa-nav,body.manager-home .fpa-nav-shade,body.manager-home .home-shortcut{transition:none!important}}
+</style>
 </head>
-<body>
+<body class="manager-home">
 <main class="fpa-page">
 <div id="preview" class="fpa-preview preview-row hidden"><span>DEV PREVIEW · Viewing this team as a customer</span> <button id="exitPreview" class="btn" style="float:right;min-height:0;padding:2px 6px;background:transparent;color:#1357A6">Exit preview</button></div>
 <div id="loading" class="fpa-card" style="padding:28px;text-align:center">Loading your Football PA club…</div>

@@ -203,7 +203,7 @@ async function boot(){try{
    nav.className='fpa-card';nav.style.cssText='padding:11px 14px';
    const back=document.createElement('a');
    back.textContent='← Back to Player Portal';
-   back.href=previewPlayer?'/player-portal.html?team='+encodeURIComponent(teamId)+'&preview_player='+encodeURIComponent(previewPlayer)+'&tab=team':'/player-portal.html?pin=1&team='+encodeURIComponent(teamId)+(qp.get('portal_link')?'&portal='+encodeURIComponent(qp.get('portal_link')):'')+'&tab=team';
+   back.href=previewPlayer?'./player-portal.html?team='+encodeURIComponent(teamId)+'&preview_player='+encodeURIComponent(previewPlayer)+'&tab=team':'./player-portal.html?pin=1&team='+encodeURIComponent(teamId)+(qp.get('portal_link')?'&portal='+encodeURIComponent(qp.get('portal_link')):'')+'&tab=team';
    back.style.cssText='font-weight:800;text-decoration:none;color:var(--blue)';
    nav.appendChild(back);document.getElementById('app').prepend(nav);
  }else{
