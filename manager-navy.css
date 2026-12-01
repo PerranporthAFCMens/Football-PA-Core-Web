@@ -83,3 +83,17 @@ body.manager-navy #fpaTeamSelect{background:#101827!important;color:#f8fafc!impo
 body.manager-navy .fpa-nav-foot button:active{background:#233c65}
 body.manager-navy .fixture-date b,body.manager-navy .mdate,body.manager-navy .ko,body.manager-navy .score:not(.w):not(.d):not(.l){color:#f8fafc}
 body.manager-navy .fpa-page .btn:disabled{opacity:.5}
+
+body.manager-navy :is(.overlayCard,.scoreHead){background:#1e293b!important;color:#f8fafc!important;border-color:#334155!important}
+body.manager-navy :is(.good,.tick){background:#123527!important;color:#86efac!important;border-color:#246747!important}
+body.manager-navy .status.good{color:#86efac!important}
+body.manager-navy :is(.tagline,.updated){color:#a8b8cc}
+body.manager-navy .linkBtn{color:#93c5fd}
+body.manager-navy .scoreGrid .score{background:#233c65!important;border-color:#475569!important;color:#f8fafc!important}
+body.manager-navy .scoreHead{color:#bfdbfe!important}
+body.manager-navy .minute{color:#86efac}
+body.manager-navy .pill.ht{background:#392a16!important;color:#fde68a!important}
+body.manager-navy .pill.ft,body.manager-navy .pill.upcoming{background:#26364c!important;color:#e2e8f0!important}
+body.manager-navy .topActions .pill:not(.ht):not(.ft):not(.upcoming){background:#123527!important;color:#86efac!important}
+body.manager-navy .scorer{border-color:#334155}
+body.manager-navy .error{color:#fca5a5}
