@@ -18,6 +18,37 @@
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.tabs{font-size:10px}.tab{padding:10px 2px}.card{padding:13px}.heroActions{gap:4px}.badge{width:52px;height:52px}.grid2{grid-template-columns:1fr}}
 </style>
 <script src="./core-nav.js"></script><link rel="stylesheet" href="./core-ui.css">
+<style>
+#app{max-width:760px;margin:auto;padding-bottom:72px}
+#app .hero{flex-wrap:wrap}
+#app .heroActions{display:flex!important;margin-left:auto}
+#app .hero h1{font-size:23px!important;overflow-wrap:anywhere}
+#app .hero>div:nth-child(2){flex:1;min-width:100px}
+#app .tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);z-index:30;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:6px 5px max(8px,env(safe-area-inset-bottom))!important;background:#fff!important;box-shadow:0 -4px 24px #10203322;border-radius:15px 15px 0 0!important}
+#app .tabs .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;font-size:10px;padding:5px 1px;min-height:52px!important}
+#app .tabs .tab span{font-size:19px;line-height:1}
+#app .tabs .tab.active{background:var(--blue)!important;color:white!important}
+#home .welcome{background:#101827!important;color:white!important;border:0!important;padding:20px!important}
+#home .welcome h2{color:white!important;font-size:25px!important;margin:5px 0}
+#home .welcome .muted{color:#cbd5e1}
+#home .matchHero{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 65%,#101827),#101827)!important;color:white!important;border:0!important}
+#home .matchHero h2{color:white!important;margin:10px 0}
+#home .matchHero .muted{color:#dbeafe}
+#home .homeAction{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);color:var(--ink);padding:12px;margin:8px 0;cursor:pointer}
+#home .homeAction small{display:block;font-weight:400;margin-top:4px}
+#home .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .formStrip{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#home .formResult{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:white}
+#home .achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#home .achievement{background:#f3f7fa;border:1px solid var(--line);border-radius:12px;padding:12px 5px;text-align:center;font-size:11px}
+#home .achievement b{display:block;margin:5px 0}
+#home .achievement.locked{opacity:.65}
+#home .achievement .symbol{font-size:24px}
+#home .sectionLink{border:0;background:transparent;color:var(--blue);cursor:pointer;padding:5px}
+#home .sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#home .sectionHead h2{margin:0}
+@media(max-width:380px){#app .tabs .tab{font-size:9px}#app .heroActions{gap:3px}#app .heroActions button{min-width:34px;width:34px}}
+</style>
 </head>
 <body><div class="wrap fpa-page">
 <div id="loading" class="card loading"><h2>Player Portal</h2><div class="muted">Loading…</div></div>
@@ -44,8 +75,9 @@
 
 <div id="app" class="hidden"><div id="previewBanner" class="card hidden" style="background:#fff7e7;border-color:#e9c878"><b>👁 Manager preview · Read-only</b><div class="muted">This is the selected player’s portal view. Voting, payments, availability and PIN changes are disabled. No player session was created.</div><a id="previewBack" class="btn secondary" style="margin-top:9px;display:inline-block;text-decoration:none" href="./players.html?view=players">← Back to players</a></div>
   <div class="card hero"><img id="badge" class="badge" alt="Team"><div><h1 id="name">Player Portal</h1><div id="season" class="muted"></div><div id="identity" class="identity"></div></div><div class="heroActions"><button class="iconBtn" id="changePinBtn" aria-label="Change PIN">🔢</button><button class="iconBtn" onclick="location.reload()" aria-label="Refresh">↻</button><button class="iconBtn" id="logout" aria-label="Sign out">⎋</button></div></div>
-  <div class="tabs"><button class="tab active" data-tab="stats">My Stats</button><button class="tab" data-tab="team">Team</button><button class="tab" data-tab="availability">Availability</button><button class="tab" data-tab="vote">Vote</button><button class="tab" data-tab="subs">Subs</button></div>
-  <section id="stats"><div class="card"><div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">My season</h2><select id="mySeason" class="selector"></select></div><div id="myStats" style="margin-top:12px"></div></div><div class="card"><h2>Recent team fixtures</h2><div id="recent"></div></div></section>
+  <nav class="tabs" aria-label="Player navigation"><button class="tab active" data-tab="home" aria-current="page"><span aria-hidden="true">⌂</span>Home</button><button class="tab" data-tab="stats"><span aria-hidden="true">▥</span>My Stats</button><button class="tab" data-tab="team"><span aria-hidden="true">⚽</span>Team</button><button class="tab" data-tab="availability"><span aria-hidden="true">✓</span>Availability</button><button class="tab" data-tab="vote"><span aria-hidden="true">★</span>Vote</button><button class="tab" data-tab="subs"><span aria-hidden="true">£</span>Subs</button></nav>
+<section id="home"><div id="homeBody"></div></section>
+  <section id="stats" class="hidden"><div class="card"><div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">My season</h2><select id="mySeason" class="selector"></select></div><div id="myStats" style="margin-top:12px"></div></div><div class="card"><h2>Recent team fixtures</h2><div id="recent"></div></div></section>
   <section id="team" class="hidden"><div class="card"><a id="fullDashboardLink" href="#" class="btn full" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px">📊 View full team dashboard</a><div class="muted" style="margin-bottom:12px">Team and player statistics, goals, assists and goal contributions. Read-only.</div></div><div class="card"><div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">Team snapshot</h2><select id="teamSeason" class="selector"></select></div><div id="teamStats" style="margin-top:12px"></div></div><div class="card"><h2>Fixtures</h2><div id="teamFixtures"></div></div></section>
   <section id="availability" class="hidden"><div class="card"><h2>Match availability</h2><div id="availabilityBody"></div></div></section>
   <section id="vote" class="hidden"><div class="card"><h2>Match voting</h2><div id="voteBody"></div></div></section>
@@ -149,11 +181,40 @@ async function setAvailability(value,button){
  const r=AUTH_MODE?await sb.rpc('set_my_fixture_availability',{p_fixture_id:f.fixture_id,p_available:value}):await sb.rpc('player_portal_set_availability',{p_token:TOKEN,p_fixture_id:f.fixture_id,p_available:value});
  busy(button,false);
  if(r.error){const st=$('availabilityStatus');if(st)st.textContent=r.error.message;return}
- await loadAvailability();renderAvailability()
+ await loadAvailability();renderAvailability();renderHome()
 }
 function voteOptions(candidates){return '<option value="">Select player…</option>'+candidates.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')}
 function renderVote(force=false){const v=D.vote;if(!v){$('voteBody').innerHTML='<div class="empty">Voting is currently closed.</div>';return}if(v.already_voted&&!force){$('voteBody').innerHTML='<div class="good"><b>Your vote has been submitted</b><div class="muted" style="margin-top:4px">'+esc(v.title)+'</div></div><button id="editVoteInline" class="btn secondary full" style="margin-top:10px">Change my vote</button>';setTimeout(()=>{const b=$('editVoteInline');if(b)b.onclick=()=>renderVote(true)},0);return}const opts=voteOptions(v.candidates||[]);$('voteBody').innerHTML='<div class="good"><b>'+esc(v.title)+'</b><div class="muted" style="margin-top:4px">Choose three different players, then your Dick of the Day.</div></div><div class="field"><label>3 Points</label><select id="v3">'+opts+'</select></div><div class="field"><label>2 Points</label><select id="v2">'+opts+'</select></div><div class="field"><label>1 Point</label><select id="v1">'+opts+'</select></div><div class="field"><label>Dick of the Day</label><select id="vFun">'+opts+'</select></div><div class="field"><label>Reason</label><textarea id="vReason" placeholder="Reason…"></textarea></div><div class="field"><label>£3 subs paid?</label><select id="vPaid"><option value="">Select…</option><option value="true">Yes</option><option value="false">No</option></select></div><button id="submitVote" class="btn purple full" style="margin-top:12px">Submit vote</button><div id="voteStatus" class="muted" style="margin-top:9px"></div>';setTimeout(()=>{$('submitVote').onclick=submitVote},0)}
-async function submitVote(){if(!TOKEN){$('voteStatus').textContent='Player PIN session required to vote here.';return}const ids=[$('v3').value,$('v2').value,$('v1').value];if(ids.some(x=>!x)||new Set(ids).size!==3){$('voteStatus').textContent='Choose three different players for 3, 2 and 1 points.';return}const b=$('submitVote');busy(b,true,'Submitting…');const paid=$('vPaid').value;const {error}=await sb.rpc('player_portal_submit_vote',{p_token:TOKEN,p_event_id:D.vote.id,p_rank1:ids[0],p_rank2:ids[1],p_rank3:ids[2],p_fun:$('vFun').value||null,p_reason:$('vReason').value.trim()||null,p_paid_subs:paid===''?null:paid==='true'});busy(b,false);if(error){$('voteStatus').textContent=error.message;return}D.vote.already_voted=true;$('voteOverlay').classList.remove('hidden')}
+async function submitVote(){if(!TOKEN){$('voteStatus').textContent='Player PIN session required to vote here.';return}const ids=[$('v3').value,$('v2').value,$('v1').value];if(ids.some(x=>!x)||new Set(ids).size!==3){$('voteStatus').textContent='Choose three different players for 3, 2 and 1 points.';return}const b=$('submitVote');busy(b,true,'Submitting…');const paid=$('vPaid').value;const {error}=await sb.rpc('player_portal_submit_vote',{p_token:TOKEN,p_event_id:D.vote.id,p_rank1:ids[0],p_rank2:ids[1],p_rank3:ids[2],p_fun:$('vFun').value||null,p_reason:$('vReason').value.trim()||null,p_paid_subs:paid===''?null:paid==='true'});busy(b,false);if(error){$('voteStatus').textContent=error.message;return}D.vote.already_voted=true;renderHome();$('voteOverlay').classList.remove('hidden')}
+function renderHome(){
+ const p=D.player||{}, t=D.team||{}, c=D.club||{}, x=D.stats||{}, fixtures=D.recent_fixtures||[];
+ const polls=availabilityFixtures().slice().sort((a,b)=>new Date(a.kick_off)-new Date(b.kick_off));
+ const upcoming=[...polls,...fixtures.filter(f=>!final(f)&&f.kick_off&&new Date(f.kick_off)>new Date())].sort((a,b)=>new Date(a.kick_off)-new Date(b.kick_off));
+ const next=upcoming[0], viewer=availabilityViewer();
+ const unanswered=polls.find(f=>!(f.available||[]).some(p=>p.player_id===viewer)&&!(f.unavailable||[]).some(p=>p.player_id===viewer));
+ const due=Number(CREDIT?.outstanding_pence??D.subs?.outstanding_pence??0);
+ const action=(target,title,detail)=>'<button class="homeAction" data-home-tab="'+target+'"><span><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></span><span aria-hidden="true">›</span></button>';
+ const actions=PREVIEW_MODE?'':[
+ D.vote&&!D.vote.already_voted?action('vote','Cast your match votes',D.vote.title||'Voting is open'):'',
+ unanswered?action('availability','Confirm your availability',unanswered.opponent||'Upcoming match'):'',
+ due>0?action('subs','Outstanding subs',money(due)+' to pay'):''
+ ].join('');
+ const date=next?.kick_off?new Date(next.kick_off).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Date to be confirmed';
+ const recent=fixtures.filter(f=>final(f)&&f.home_score!=null&&f.away_score!=null).slice().sort((a,b)=>new Date(a.kick_off)-new Date(b.kick_off)).slice(-5);
+ const form=recent.map(f=>{const away=String(f.venue||'').toLowerCase()==='away',a=Number(away?f.away_score:f.home_score),b=Number(away?f.home_score:f.away_score),result=a>b?'W':a===b?'D':'L';return '<span class="formResult" style="background:'+({W:'#166534',D:'#854d0e',L:'#991b1b'}[result])+'" aria-label="'+esc(f.opponent+' '+result)+'">'+result+'</span>'}).join('');
+ const goals=Number(x.goals||0),assists=Number(x.assists||0),apps=Number(x.appearances||0);
+ const achievements=[['⚽','Off the Mark',goals,1,'goal'],['🎯','Goal Machine',goals,10,'goals'],['🤝','The Provider',assists,10,'assists'],['👟','Regular',apps,10,'appearances'],['🏅','Half Century',apps,50,'appearances'],['🏆','Centurion',apps,100,'appearances']];
+ const achievementHtml=achievements.map(([symbol,title,value,target,label])=>'<div class="achievement '+(value>=target?'':'locked')+'"><span class="symbol">'+symbol+'</span><b>'+title+'</b>'+Math.min(value,target)+' / '+target+' '+label+'<br>'+(value>=target?'Unlocked':'In progress')+'</div>').join('');
+ const first=String(p.name||'Player').trim().split(/\s+/)[0];
+ $('homeBody').innerHTML='<div class="card welcome"><div class="muted">'+esc(c.name||t.name||'Football PA')+' · '+esc(D.season?.label||'')+'</div><h2>Welcome back, '+esc(first)+'!</h2><div class="muted">Your season. Your team.</div></div>'+
+ '<div class="card matchHero"><div class="muted">NEXT MATCH</div><h2>'+(next?esc(t.name||c.name||'Your team')+' vs '+esc(next.opponent||'Opposition'):'No upcoming match listed')+'</h2>'+(next?'<div class="muted">'+esc(date)+' · '+esc(next.venue||'')+'</div>':'')+'</div>'+
+ (actions?'<div class="card"><h2>To do</h2>'+actions+'</div>':(!PREVIEW_MODE?'<div class="card"><div class="good">No outstanding actions shown.</div></div>':''))+
+ '<div class="card"><div class="sectionHead"><h2>Your season</h2><button class="sectionLink" data-home-tab="stats">View all ›</button></div><div style="margin-top:12px">'+statsHtml(x)+'</div></div>'+
+ '<div class="card"><div class="sectionHead"><h2>Team form</h2><button class="sectionLink" data-home-tab="team">Fixtures ›</button></div>'+(form?'<div class="formStrip">'+form+'</div><div class="muted">Oldest to newest · last five completed fixtures available</div>':'<div class="muted">No completed results available yet.</div>')+'</div>'+
+ '<div class="card"><h2>Your achievements</h2><div class="muted" style="margin-bottom:10px">Current season milestones</div><div class="achievements">'+achievementHtml+'</div></div>'+
+ (!PREVIEW_MODE?'<div class="card"><button class="homeAction" data-home-tab="subs"><span><b>My subs</b><small>'+esc(due>0?money(due)+' outstanding':'All paid')+'</small></span><span>›</span></button></div>':'');
+ $('homeBody').querySelectorAll('[data-home-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.homeTab);if(b.dataset.homeTab==='availability'&&unanswered&&$('availabilityFixture')){$('availabilityFixture').value=unanswered.fixture_id;renderAvailability()}});
+}
 function render(){const p=D.player||{},t=D.team||{},c=D.club||{},fix=D.recent_fixtures||[];
  const dashLink=$('fullDashboardLink');
  if(dashLink){
@@ -162,7 +223,7 @@ function render(){const p=D.player||{},t=D.team||{},c=D.club||{},fix=D.recent_fi
      ?'./dashboard.html?team='+encodeURIComponent(teamId)
      :'./dashboard.html?portal_view=1&team='+encodeURIComponent(teamId)+(PORTAL_TOKEN?'&portal_link='+encodeURIComponent(PORTAL_TOKEN):'');
    dashLink.href=destination;
- }if(t.badge_url)$('badge').src=t.badge_url;$('name').textContent=p.name||'Player Portal';$('season').textContent=(c.name||'Club')+' · '+(D.season?.label||'');$('identity').textContent=(p.shirt_number?'#'+p.shirt_number+' · ':'')+(p.position||t.name||'Player');if(c.primary_colour)document.documentElement.style.setProperty('--blue',c.primary_colour);fillSeasonSelectors();renderMy();renderTeam();$('recent').innerHTML=fix.slice(0,4).map(fixtureHtml).join('')||'<div class="empty">No fixtures yet.</div>';$('teamFixtures').innerHTML=fix.map(fixtureHtml).join('')||'<div class="empty">No fixtures yet.</div>';renderAvailability();renderVote();renderSubs();show('app');const wanted=q.get('tab');if(['availability','vote'].includes(wanted))tab(wanted)}
+ }if(t.badge_url)$('badge').src=t.badge_url;$('name').textContent=p.name||'Player Portal';$('season').textContent=(c.name||'Club')+' · '+(D.season?.label||'');$('identity').textContent=(p.shirt_number?'#'+p.shirt_number+' · ':'')+(p.position||t.name||'Player');if(c.primary_colour)document.documentElement.style.setProperty('--blue',c.primary_colour);fillSeasonSelectors();renderMy();renderTeam();$('recent').innerHTML=fix.slice(0,4).map(fixtureHtml).join('')||'<div class="empty">No fixtures yet.</div>';$('teamFixtures').innerHTML=fix.map(fixtureHtml).join('')||'<div class="empty">No fixtures yet.</div>';renderAvailability();renderVote();renderSubs();renderHome();show('app');const wanted=q.get('tab');if(['availability','vote'].includes(wanted))tab(wanted)}
 async function loadPinData(){const {data,error}=await sb.rpc('player_portal_data_v2',{p_token:TOKEN});if(error)throw error;D=data;const cr=await sb.rpc('player_portal_subs_credit',{p_token:TOKEN});if(cr.error)throw cr.error;CREDIT=cr.data;PAY_LINK=CREDIT?.payment_link||null;await loadAvailability();render()}
 async function loadPlayers(){if(!TEAM_ID)throw new Error('No team was selected for this player portal.');const call=PORTAL_TOKEN?sb.rpc('player_portal_list_players_v2',{p_team_id:TEAM_ID,p_portal_token:PORTAL_TOKEN}):sb.rpc('player_portal_list_players',{p_team_id:TEAM_ID});const {data,error}=await call;if(error)throw error;const opts='<option value="">Select player…</option>'+(data||[]).map(p=>'<option value="'+esc(p.player_id)+'">'+esc(p.display_name)+'</option>').join('');$('loginPlayer').innerHTML=opts;$('setupPlayer').innerHTML=opts}
 async function startPinMode(){try{await resolvePortalTeam();await loadPlayers();const s=saved();if(s?.token&&s?.expiresAt>Date.now()){TOKEN=s.token;try{await loadPinData();if(s.pinChosen===false)$('pinModal').classList.remove('hidden');return}catch{clearSession();TOKEN=''}}show('pinLogin')}catch(e){$('loading').innerHTML='<h2>Player Portal</h2><div class="muted">'+esc(e.message)+'</div>'}}
@@ -195,7 +256,7 @@ async function loadManagerPreview(){
  }catch(e){$('loading').innerHTML='<h2>Player preview unavailable</h2><div class="muted">'+esc(e.message)+'</div><p><a href="./players.html?view=players">Back to players</a></p>'}
 }
 async function loadAuthMode(){const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('./login.html?return='+encodeURIComponent(location.pathname+location.search));return}const {data,error}=await sb.rpc('get_my_player_portal');if(error){$('loading').innerHTML='<h2>Player Portal</h2><div class="muted">'+esc(error.message)+'</div><button class="btn full" style="margin-top:12px" onclick="location.href=\'./index.html\'">Back to team</button>';return}D=data;const cr=await sb.rpc('get_my_subs_credit');if(cr.error)throw cr.error;CREDIT=cr.data;PAY_LINK=CREDIT?.payment_link||null;FootballPANav.mount({teamId:D.team?.id});$('changePinBtn').classList.add('hidden');await loadAvailability();render()}
-function tab(name){['stats','team','availability','vote','subs'].forEach(x=>{$(x).classList.toggle('hidden',x!==name);document.querySelector('[data-tab="'+x+'"]').classList.toggle('active',x===name)})}
+function tab(name){['home','stats','team','availability','vote','subs'].forEach(x=>{const b=document.querySelector('[data-tab="'+x+'"]');$(x).classList.toggle('hidden',x!==name);b.classList.toggle('active',x===name);if(x===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('mySeason').onchange=renderMy;$('teamSeason').onchange=renderTeam;
 $('loginBtn').onclick=loginPin;$('firstTimeBtn').onclick=()=>{const v=$('loginPlayer').value;show('firstTime');if(v)$('setupPlayer').value=v};$('backLogin').onclick=()=>show('pinLogin');$('setupBtn').onclick=firstTimeSetup;
 $('changePinBtn').onclick=()=>{$('newPin').value='';$('confirmPin').value='';$('pinStatus').textContent='';$('pinModal').classList.remove('hidden')};$('savePin').onclick=saveNewPin;$('cancelPin').onclick=()=>$('pinModal').classList.add('hidden');
