@@ -1,0 +1,61 @@
+
+/* Manager navy theme — opt-in on each team-facing page, never globally. */
+body.manager-navy{--ink:#f8fafc;--muted:#a8b8cc;--line:#334155;--bg:#101827;--card:#1e293b;--fpa-ink:#f8fafc;--fpa-muted:#a8b8cc;--fpa-line:#334155;--fpa-card:#1e293b;--fpa-bg:#101827;--fpa-surface:#1e293b;--fpa-surface-soft:#101827;--fpa-surface-tint:#1e293b;--fpa-line-soft:#334155;--fpa-shadow:none;--fpa-shadow-soft:none;--fpa-shadow-lift:none;--ok:#86efac;--bad:#fca5a5;background:#101827!important;color:#f8fafc!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color-scheme:dark}
+body.manager-navy :is(.fpa-card,.card,.panel,.manage,.status,.empty){background:#1e293b!important;border-color:#334155!important;box-shadow:none!important}
+body.manager-navy :is(.fpa-card,.card,.panel):hover{transform:none!important}
+body.manager-navy :is(.fpa-card,.card,.panel):before,body.manager-navy .fpa-page h2:after{display:none!important}
+body.manager-navy :is(h1,h2,h3,.field label){color:#f8fafc!important}
+body.manager-navy :is(.muted,.fpa-muted,.note,.eyebrow,.mini,.rowMeta,.playerMeta,.fixture-meta,.fixture-location,.fixture-date span,.mdate span,.mmeta,.mini-date){color:#a8b8cc!important}
+body.manager-navy a{color:#93c5fd}
+body.manager-navy :is(.fpa-pagebar,.hubhead,.top,.topbar){background:#101827!important;color:#f8fafc!important;border-color:#334155!important;box-shadow:none!important}
+body.manager-navy :is(.fpa-pagebar,.hubhead,.top,.topbar) a{color:#e2e8f0!important}
+body.manager-navy :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){background:#101827!important;color:#f8fafc!important;border-color:#475569!important}
+body.manager-navy :is(input,textarea)::placeholder{color:#94a3b8;opacity:1}
+body.manager-navy :is(.btn.secondary,.secondary,.back,.fixture-action.secondary,.navMove,.avail-mini,.iconBtn,.pickerPlayer,.bench button){background:#26364c!important;color:#e2e8f0!important;border-color:#475569!important;box-shadow:none!important}
+body.manager-navy :is(.btn.primary,button.primary,.fixture-action.primary,.accept){background:#1d4ed8!important;color:#fff!important;border-color:#3b82f6!important;box-shadow:none!important}
+body.manager-navy :is(.btn.danger,.danger,.status.bad){background:#452526!important;color:#fca5a5!important;border-color:#854343!important}
+body.manager-navy :is(.btn.green,.btn.whatsapp){background:#166534!important;color:#fff!important}
+body.manager-navy .btn.red{background:#991b1b!important;color:#fff!important}
+body.manager-navy :is(.status.ok,.success,.paid,.count.yes,.pill.good,.pill.open,.formDot.w,.score.w,.pill.w,.avail-mini.yes.current){background:#123527!important;color:#86efac!important;border-color:#246747!important}
+body.manager-navy :is(.owed,.count.no,.pill.bad,.pill.closed,.formDot.l,.score.l,.pill.l,.avail-mini.no.current){background:#452526!important;color:#fca5a5!important;border-color:#854343!important}
+body.manager-navy :is(.claim,.pill.warn,.score.d,.pill.d,.pill.away,.publicLegacyNote){background:#392a16!important;color:#fde68a!important;border-color:#855c23!important}
+body.manager-navy :is(.count.wait,.na,.unknown,.pill.neutral,.formDot.d,.pill,.rank,.shirt,.chips span,.tg,.navOrderPos){background:#26364c!important;color:#dbeafe!important;border-color:#475569!important}
+body.manager-navy .pill.home{background:#123527!important;color:#86efac!important}
+body.manager-navy :is(.tabs,.dash-tabs){background:#101827!important;border-color:#334155!important;box-shadow:none!important}
+body.manager-navy :is(.tabs button,.tab,.dash-tab,.matchRange button,.levelButton){background:#26364c!important;color:#e2e8f0!important;border-color:#334155!important;box-shadow:none!important}
+body.manager-navy :is(.tabs button.active,.tab.active,.dash-tab.active,.matchRange button.active,.levelButton.active){background:#1d4ed8!important;color:#fff!important;border-color:#60a5fa!important}
+body.manager-navy :is(.fixture-card,.response-card,.squad-player,.section,.fixture-item,.fixture-date,.mrow,.playerRow,.sessionCreate,.sessionSetup,.review,.summary,.summaryBox,.file,.fileHead,.payBox,.togglebox,.sourceCard,.sourceStatus,.colourPick,.kitPreview,.navOrderItem,.navHint,.publicLinkRow,.perm,.levelButton,.splitCard,.player-kpi,.playerModalCard,.cluster-card,.signal,.model-note,.row2,.batchCurrent,.batchSelect,.batchSummary,.pickerCard,.eventEdit,.lineupSharePreview,.pitchBench,.pitchBenchChip,.reason,.change,.fixture,.share-preview){background:#1e293b!important;border-color:#334155!important;color:#f8fafc}
+body.manager-navy :is(.summaryBox b,.cluster-score,.strength-row.us .strength-name,.strength-row.us .strength-value,.signal-tag,.award,.seasonLink,.back,.lnk,.monzo summary){color:#93c5fd!important}
+body.manager-navy :is(.track,.contribTrack,.strength-track,.band-track,.bar,.summary span,.att span){border-color:#334155!important}
+body.manager-navy :is(.track,.contribTrack,.strength-track){background:#334155!important}
+body.manager-navy :is(.person,.row,.debtor,.monzoRow,.result-row,.contribRow,.event,.meta,.stats-table td,.stats-table th,.register td,.register th,th,td){border-color:#334155!important}
+body.manager-navy :is(table thead,table th,.playerTable thead .playerCol){background:#26364c!important;color:#dbeafe!important}
+body.manager-navy :is(.playerTable tbody .playerCol,.playerTable tbody tr:nth-child(even) .playerCol,td:first-child){background:#1e293b!important}
+body.manager-navy .playerTable tbody tr:hover td,body.manager-navy .playerTable tbody tr.selected td{background:#233c65!important}
+body.manager-navy .playerTable tbody tr.selected .playerCol{background:#233c65!important}
+body.manager-navy :is(.avail-mini.yes,.ok){color:#86efac!important}
+body.manager-navy :is(.avail-mini.no,.bad){color:#fca5a5!important}
+body.manager-navy .avail-mini.current{color:#fff!important}
+body.manager-navy .att input:checked+span{background:#1d4ed8!important;color:#fff!important}
+body.manager-navy .fpa-page .fpa-card.model-hero{background:linear-gradient(135deg,#1d4ed8,#172554)!important;color:white!important}
+body.manager-navy .model-hero *{color:inherit}
+body.manager-navy .fpa-app-head{background:#101827!important;border-bottom:1px solid #334155!important;box-shadow:none!important;min-height:70px;padding:10px 14px;color:#f8fafc!important}
+body.manager-navy .fpa-app-head-team{color:#a8b8cc;opacity:1}
+body.manager-navy .fpa-nav-btn{background:#1e293b;border:1px solid #334155;box-shadow:none;color:#f8fafc}
+body.manager-navy .fpa-nav-btn:before{background:linear-gradient(#e2e8f0 0 0) 0 0/100% 2px no-repeat,linear-gradient(#e2e8f0 0 0) 0 7px/72% 2px no-repeat,linear-gradient(#e2e8f0 0 0) 0 14px/100% 2px no-repeat}
+body.manager-navy .fpa-nav{background:#1e293b;color:#f8fafc;border-color:#334155}
+body.manager-navy .fpa-nav-head{background:#101827;color:#f8fafc}
+body.manager-navy .fpa-nav-section{color:#a8b8cc}
+body.manager-navy .fpa-nav-links a{color:#e2e8f0}
+body.manager-navy .fpa-nav-links a.active,body.manager-navy .fpa-nav-links a:hover{background:#233c65;color:#bfdbfe;box-shadow:none}
+body.manager-navy .fpa-nav-links a.active:before{background:#60a5fa}
+body.manager-navy .fpa-nav-ico,body.manager-navy .fpa-nav-links a.active .fpa-nav-ico{background:#101827;color:#93c5fd}
+body.manager-navy .fpa-nav-foot{border-color:#334155}
+body.manager-navy .fpa-nav-foot button{color:#e2e8f0}
+body.manager-navy .fpa-nav-foot button:before{background:#101827;color:#93c5fd}
+body.manager-navy .fpa-brand-foot{color:#a8b8cc}
+body.manager-navy .fpa-brand-foot img{filter:brightness(0) invert(1)}
+body.manager-navy :is(button,a,input,select,textarea):focus-visible{outline:2px solid #93c5fd!important;outline-offset:2px}
+body.manager-navy iframe.pane{background:#101827}
+body.manager-navy .fpa-preview{background:#392a16!important;color:#fde68a!important;border-color:#855c23!important;box-shadow:none}
+body.manager-navy :is(.pitch,.goalPitch,.zonePitch,.slot,.goalZone,.slot-shirt){/* pitch geometry and kit colours intentionally untouched */}
