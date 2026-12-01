@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3f8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
 <title>Team Dashboard · Football PA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./core-client.js"></script>
@@ -21,8 +21,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}.fpa-page{min-width:0!impo
 .legend{display:flex;gap:12px;font-size:10px;color:var(--muted);font-weight:800;margin-top:-5px;margin-bottom:7px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.legend .g{background:var(--blue)}.legend .c{background:#d65a5a}.playerTable{width:100%;border-collapse:separate;border-spacing:0;min-width:560px}.playerTable th,.playerTable td{background:#fff}.playerTable thead th{background:#eef0f2}.playerTable .playerCol{position:sticky;left:0;z-index:3;width:118px;min-width:118px;max-width:118px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.playerTable thead .playerCol{z-index:5;background:#eef0f2}.playerTable tbody .playerCol{background:#fff;box-shadow:8px 0 10px -10px #10203388}.playerTable tbody tr:nth-child(even) .playerCol{background:#fff}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.dash-title{font-size:24px}.panel{padding:14px}.kpi b{font-size:22px}.dash-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dash-filters select{width:100%;min-width:0}.playerTableWrap{max-width:calc(100vw - 46px)}.player-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.zoneKey{grid-template-columns:1fr}.zoneCell b{font-size:17px}}
 </style>
+<link rel="stylesheet" href="./manager-navy.css">
 </head>
-<body>
+<body class="manager-navy">
 <main class="fpa-page">
 <div id="loading" class="fpa-card" style="padding:28px;text-align:center">Loading team dashboard…</div>
 <div id="app" class="dashboard hidden">

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3f8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
 <title>Access Management · Football PA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./core-client.js"></script><script src="./core-context.js"></script><script src="./core-nav.js"></script>
@@ -18,8 +18,9 @@
 .permissions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.perm{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:10px;background:#f9fbfc}.perm input{margin-top:2px}.perm b{display:block;font-size:12px}.perm span{display:block;color:var(--muted);font-size:10px;margin-top:2px;line-height:1.35}
 .empty{padding:18px 0;color:var(--muted);font-size:12px}
 @media(max-width:760px){.inviteGrid,.inviteGrid.staffInvite{grid-template-columns:1fr}.inviteGrid .btn{width:100%}.row{grid-template-columns:1fr}.actions{justify-content:flex-start;display:grid;grid-template-columns:1fr 1fr}.actions select{max-width:none;width:100%}.actions .btn{width:100%}.levelLayout{grid-template-columns:1fr}.permissions{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:22px}}
-</style></head>
-<body><main class="fpa-page"><div id="loading" class="fpa-card" style="padding:28px;text-align:center">Loading access management…</div>
+</style><link rel="stylesheet" href="./manager-navy.css">
+</head>
+<body class="manager-navy"><main class="fpa-page"><div id="loading" class="fpa-card" style="padding:28px;text-align:center">Loading access management…</div>
 <div id="app" class="page hidden">
 <section class="fpa-card hero"><div class="sectionHead"><div><div class="eyebrow">Football PA</div><h1>Access Management</h1><div id="teamLabel" class="muted"></div></div><button id="backToSettings" class="btn">← Team Settings</button></div>
 <div class="tabs"><button class="tab active" data-tab="staff">Staff</button><button class="tab" data-tab="players">Players</button><button class="tab" data-tab="levels">Access Levels</button></div></section>
