@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1357A6">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
 <title>Perranporth AFC Player Portal</title>
 <link rel="icon" type="image/png" href="/icons/perranporth.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/perranporth.png">
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Perranporth">
 <meta name="application-name" content="Perranporth">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./core-client.js"></script>
 <style>
@@ -49,8 +49,77 @@
 #home .sectionHead h2{margin:0}
 @media(max-width:380px){#app .tabs .tab{font-size:9px}#app .heroActions{gap:3px}#app .heroActions button{min-width:34px;width:34px}}
 </style>
+<style>
+/* Player portal only: independent navy design system. */
+body.player-portal{--bg:#101827;--card:#1e293b;--ink:#f8fafc;--muted:#a8b8cc;--line:#334155;--purple:#3159b4;--green:#4ade80;--red:#fca5a5;--portal-accent:#60a5fa;--fpa-card:#1e293b;--fpa-ink:#f8fafc;--fpa-muted:#a8b8cc;--fpa-line:#334155;--fpa-bg:#101827;--fpa-accent:#60a5fa;background:#101827!important;color:#f8fafc!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color-scheme:dark}
+body.player-portal .fpa-page{max-width:760px!important;width:calc(100% - 24px)!important;padding: max(12px,env(safe-area-inset-top)) 0 80px!important}
+body.player-portal .fpa-page .card,body.player-portal .fpa-page .empty{background:#1e293b!important;border:1px solid #334155!important;box-shadow:none!important;border-radius:16px!important;padding:15px!important}
+body.player-portal .fpa-page .card:before{display:none!important}
+body.player-portal .fpa-page h1,body.player-portal .fpa-page h2,body.player-portal .fpa-page h3{color:#f8fafc!important;letter-spacing:-.025em!important}
+body.player-portal .fpa-page h2{font-size:17px!important}
+body.player-portal .fpa-page .muted,body.player-portal .fpa-page small{color:#a8b8cc!important}
+body.player-portal #app .hero{background:transparent!important;border:0!important;padding:7px 0 13px!important;margin-bottom:4px;gap:10px}
+body.player-portal #app .hero h1{font-size:20px!important;margin:0 0 3px!important}
+body.player-portal .badge{width:49px;height:49px;border-radius:12px;flex:none;border:0}
+body.player-portal .identity{background:#233c65;color:#bfdbfe;margin-top:4px}
+body.player-portal #app .heroActions{gap:5px}
+body.player-portal .iconBtn{background:#233149;color:#e2e8f0;border:1px solid #334155;border-radius:50%!important;min-width:38px;min-height:38px!important;width:38px;height:38px}
+body.player-portal #home .welcome{background:transparent!important;border:0!important;padding:7px 0 15px!important;margin:0}
+body.player-portal #home .welcome h2{font-size:26px!important;margin:0 0 5px!important}
+body.player-portal #home .matchHero{background:linear-gradient(135deg,#1d4ed8,color-mix(in srgb,var(--blue) 55%,#172554))!important;border:0!important;padding:18px!important}
+body.player-portal #home .matchHero .muted{color:#dbeafe!important}
+body.player-portal #home .matchTeams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center;margin:16px 0}
+body.player-portal #home .matchSide{display:grid;justify-items:center;gap:8px;min-width:0;font-size:14px;font-weight:750;overflow-wrap:anywhere}
+body.player-portal #home .matchCrest{width:55px;height:55px;object-fit:contain;background:#fff;border-radius:12px;padding:5px}
+body.player-portal #home .matchPlaceholder{display:grid;place-items:center;width:55px;height:55px;background:#ffffff18;border-radius:12px;color:#fff}
+body.player-portal #home .matchPlaceholder svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.5}
+body.player-portal #home .matchVs{font-size:18px;font-weight:800;color:#bfdbfe}
+body.player-portal #home .matchDate{text-align:center;font-size:12px;color:#dbeafe}
+body.player-portal #home .matchCta{margin-top:14px;background:#fff!important;color:#1d4ed8!important}
+body.player-portal .stat{background:#101827;border:1px solid #334155;border-radius:11px;padding:12px 5px;color:#f8fafc}
+body.player-portal .stat b{font-size:25px;font-weight:750;line-height:1.25}
+body.player-portal .stat span{color:#a8b8cc;text-transform:none;font-size:11px}
+body.player-portal #home .stats{gap:7px}
+body.player-portal #home .homeAction{background:#243349;color:#f8fafc;border:1px solid #334155;margin:7px 0}
+body.player-portal #home .sectionLink{color:#93c5fd;background:transparent}
+body.player-portal #home .achievement{background:#101827;border-color:#334155;color:#e2e8f0}
+body.player-portal #home .achievement.locked{opacity:1;color:#a8b8cc}
+body.player-portal .row,body.player-portal .fixture,body.player-portal .availGroup{border-color:#334155}
+body.player-portal .fpa-page .btn,body.player-portal .fpa-page button.btn{background:#1d4ed8;color:#fff;box-shadow:none}
+body.player-portal .fpa-page .btn.secondary,body.player-portal .btn.secondary{background:#334155!important;color:#f8fafc!important;border:1px solid #475569!important}
+body.player-portal .btn.purple{background:#3159b4!important}
+body.player-portal .fpa-page .field label,body.player-portal .field label{color:#e2e8f0!important}
+body.player-portal .fpa-page input:not([type=checkbox]):not([type=radio]),body.player-portal .fpa-page select,body.player-portal .fpa-page textarea,body.player-portal .modalCard input{background:#101827!important;border:1px solid #475569!important;color:#f8fafc!important}
+body.player-portal input::placeholder,body.player-portal textarea::placeholder{color:#a8b8cc;opacity:1}
+body.player-portal .good{background:#123527;border:1px solid #246747;color:#86efac}
+body.player-portal .due{background:#392a16;border:1px solid #855c23;color:#fde68a}
+body.player-portal .pay{background:#253459;border-color:#475b8c}
+body.player-portal .availBtn.yes{background:#123527;color:#86efac}
+body.player-portal .availBtn.no{background:#452526;color:#fca5a5}
+body.player-portal .availBtn.selected{border-color:currentColor;box-shadow:none}
+body.player-portal .availCount,body.player-portal .availName{background:#101827;color:#e2e8f0;border:1px solid #334155}
+body.player-portal .modalCard,body.player-portal .voteOverlayCard{background:#1e293b;color:#f8fafc;border:1px solid #334155}
+body.player-portal .voteTick{background:#123527;color:#86efac}
+body.player-portal .modalCard .btn{background:#1d4ed8}
+body.player-portal #app #previewBanner{background:#392a16!important;border-color:#855c23!important;color:#fde68a}
+body.player-portal #app #previewBanner .muted{color:#e5d5ac!important}
+body.player-portal #app .tabs{background:#101827!important;border:1px solid #334155!important;border-bottom:0!important;box-shadow:0 -6px 24px #0004}
+body.player-portal #app .tabs .tab{background:transparent!important;color:#a8b8cc!important;border:0!important;border-radius:9px!important;font-size:10px;min-height:55px!important}
+body.player-portal #app .tabs .tab.active{background:#233c65!important;color:#93c5fd!important}
+body.player-portal #app .tabs svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.player-portal button:focus-visible,body.player-portal a:focus-visible,body.player-portal input:focus-visible,body.player-portal select:focus-visible{outline:2px solid #93c5fd!important;outline-offset:2px}
+body.player-portal .fpa-app-head{background:#101827;color:#f8fafc;border-color:#334155}
+body.player-portal .fpa-brand-foot{color:#a8b8cc}
+body.player-portal .fpa-nav{background:#1e293b;color:#f8fafc;border-color:#334155}
+body.player-portal .fpa-nav-links a{color:#e2e8f0}
+body.player-portal .fpa-nav-links a.active,body.player-portal .fpa-nav-links a:hover{background:#233c65;color:#93c5fd}
+body.player-portal .fpa-nav-ico,body.player-portal .fpa-nav-links a.active .fpa-nav-ico{background:#101827;color:#a8b8cc}
+body.player-portal .fpa-nav-foot{border-color:#334155}
+body.player-portal .fpa-nav-foot button{color:#e2e8f0}
+@media(max-width:380px){body.player-portal #app .tabs .tab{font-size:9px}body.player-portal #app .heroActions .iconBtn{min-width:34px;width:34px}body.player-portal .stat b{font-size:22px}}
+</style>
 </head>
-<body><div class="wrap fpa-page">
+<body class="player-portal"><div class="wrap fpa-page">
 <div id="loading" class="card loading"><h2>Player Portal</h2><div class="muted">Loading…</div></div>
 
 <div id="pinLogin" class="card login hidden">
@@ -75,7 +144,7 @@
 
 <div id="app" class="hidden"><div id="previewBanner" class="card hidden" style="background:#fff7e7;border-color:#e9c878"><b>👁 Manager preview · Read-only</b><div class="muted">This is the selected player’s portal view. Voting, payments, availability and PIN changes are disabled. No player session was created.</div><a id="previewBack" class="btn secondary" style="margin-top:9px;display:inline-block;text-decoration:none" href="./players.html?view=players">← Back to players</a></div>
   <div class="card hero"><img id="badge" class="badge" alt="Team"><div><h1 id="name">Player Portal</h1><div id="season" class="muted"></div><div id="identity" class="identity"></div></div><div class="heroActions"><button class="iconBtn" id="changePinBtn" aria-label="Change PIN">🔢</button><button class="iconBtn" onclick="location.reload()" aria-label="Refresh">↻</button><button class="iconBtn" id="logout" aria-label="Sign out">⎋</button></div></div>
-  <nav class="tabs" aria-label="Player navigation"><button class="tab active" data-tab="home" aria-current="page"><span aria-hidden="true">⌂</span>Home</button><button class="tab" data-tab="stats"><span aria-hidden="true">▥</span>My Stats</button><button class="tab" data-tab="team"><span aria-hidden="true">⚽</span>Team</button><button class="tab" data-tab="availability"><span aria-hidden="true">✓</span>Availability</button><button class="tab" data-tab="vote"><span aria-hidden="true">★</span>Vote</button><button class="tab" data-tab="subs"><span aria-hidden="true">£</span>Subs</button></nav>
+  <nav class="tabs" aria-label="Player navigation"><button class="tab active" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button><button class="tab" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7"/></svg>My Stats</button><button class="tab" data-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg>Team</button><button class="tab" data-tab="availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 3 3 5-6"/></svg>Availability</button><button class="tab" data-tab="vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>Vote</button><button class="tab" data-tab="subs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h2"/></svg>Subs</button></nav>
 <section id="home"><div id="homeBody"></div></section>
   <section id="stats" class="hidden"><div class="card"><div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">My season</h2><select id="mySeason" class="selector"></select></div><div id="myStats" style="margin-top:12px"></div></div><div class="card"><h2>Recent team fixtures</h2><div id="recent"></div></div></section>
   <section id="team" class="hidden"><div class="card"><a id="fullDashboardLink" href="#" class="btn full" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px">📊 View full team dashboard</a><div class="muted" style="margin-bottom:12px">Team and player statistics, goals, assists and goal contributions. Read-only.</div></div><div class="card"><div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">Team snapshot</h2><select id="teamSeason" class="selector"></select></div><div id="teamStats" style="margin-top:12px"></div></div><div class="card"><h2>Fixtures</h2><div id="teamFixtures"></div></div></section>
@@ -134,12 +203,12 @@ function renderSubs(){
  const s=D.subs||{},a=CREDIT||{},credit=Number(a.credit_pence||0),due=Number(a.outstanding_pence??s.outstanding_pence??0);
  const clear=due<=0,label=s.charge_model==='annual'?money(s.charge_amount_pence)+' annual':money(s.charge_amount_pence)+' per game';
  const link=a.payment_link||PAY_LINK;
- const events=(a.events||[]).map(e=>'<div class="row"><span><b>'+esc(e.opponent||'Subs credit')+'</b><br><span class="muted">'+esc(e.note||'')+'</span></span><b style="color:'+(Number(e.amount_pence)>0?'#176b2f':'inherit')+'">'+(Number(e.amount_pence)>0?'+':'')+money(e.amount_pence)+'</b></div>').join('');
+ const events=(a.events||[]).map(e=>'<div class="row"><span><b>'+esc(e.opponent||'Subs credit')+'</b><br><span class="muted">'+esc(e.note||'')+'</span></span><b style="color:'+(Number(e.amount_pence)>0?'#86efac':'inherit')+'">'+(Number(e.amount_pence)>0?'+':'')+money(e.amount_pence)+'</b></div>').join('');
  const creditBlock=credit>0?'<div class="good" style="margin-top:11px"><b>Available credit: '+money(credit)+'</b><div class="muted" style="margin-top:5px">This credit will automatically pay for your next eligible match. You do not need to pay again until it has been used.</div></div>':'';
  $('subsBody').innerHTML='<div class="muted" style="margin-bottom:9px">'+esc(label)+'</div>'+
   '<div class="row"><span>Amount due</span><b>'+money(a.amount_due_pence??s.amount_due_pence)+'</b></div>'+
   '<div class="row"><span>Paid / credited to fixtures</span><b>'+money(a.amount_paid_pence??s.amount_paid_pence)+'</b></div>'+
-  '<div class="row"><span>Available credit</span><b style="color:#176b2f">'+money(credit)+'</b></div>'+
+  '<div class="row"><span>Available credit</span><b style="color:#86efac">'+money(credit)+'</b></div>'+
   '<div class="row"><span>Outstanding after credit</span><b>'+money(due)+'</b></div>'+
   creditBlock+
   '<div class="'+(clear?'good':'due')+'" style="margin-top:11px"><b>'+(clear?'All clear':'Payment outstanding')+'</b>'+
@@ -206,8 +275,8 @@ function renderHome(){
  const achievements=[['⚽','Off the Mark',goals,1,'goal'],['🎯','Goal Machine',goals,10,'goals'],['🤝','The Provider',assists,10,'assists'],['👟','Regular',apps,10,'appearances'],['🏅','Half Century',apps,50,'appearances'],['🏆','Centurion',apps,100,'appearances']];
  const achievementHtml=achievements.map(([symbol,title,value,target,label])=>'<div class="achievement '+(value>=target?'':'locked')+'"><span class="symbol">'+symbol+'</span><b>'+title+'</b>'+Math.min(value,target)+' / '+target+' '+label+'<br>'+(value>=target?'Unlocked':'In progress')+'</div>').join('');
  const first=String(p.name||'Player').trim().split(/\s+/)[0];
- $('homeBody').innerHTML='<div class="card welcome"><div class="muted">'+esc(c.name||t.name||'Football PA')+' · '+esc(D.season?.label||'')+'</div><h2>Welcome back, '+esc(first)+'!</h2><div class="muted">Your season. Your team.</div></div>'+
- '<div class="card matchHero"><div class="muted">NEXT MATCH</div><h2>'+(next?esc(t.name||c.name||'Your team')+' vs '+esc(next.opponent||'Opposition'):'No upcoming match listed')+'</h2>'+(next?'<div class="muted">'+esc(date)+' · '+esc(next.venue||'')+'</div>':'')+'</div>'+
+ $('homeBody').innerHTML='<div class="card welcome"><h2>Welcome back, '+esc(first)+'!</h2><div class="muted">Your season. Your team.</div></div>'+
+ '<div class="card matchHero"><div class="muted">NEXT MATCH</div>'+(next?'<div class="matchTeams"><div class="matchSide">'+(t.badge_url?'<img class="matchCrest" src="'+esc(t.badge_url)+'" alt="">':'<span class="matchPlaceholder">⚽</span>')+'<span>'+esc(t.name||c.name||'Your team')+'</span></div><div class="matchVs">VS</div><div class="matchSide">'+(next.opponent_badge_url?'<img class="matchCrest" src="'+esc(next.opponent_badge_url)+'" alt="">':'<span class="matchPlaceholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/></svg></span>')+'<span>'+esc(next.opponent||'Opposition')+'</span></div></div><div class="matchDate">'+esc(date)+' · '+esc(next.venue||'')+'</div>':'<h2>No upcoming match listed</h2>')+(!PREVIEW_MODE&&unanswered&&next&&(unanswered.fixture_id===(next.fixture_id||next.id))?'<button class="btn full matchCta" data-home-tab="availability">Confirm your availability</button>':'')+'</div>'+
  (actions?'<div class="card"><h2>To do</h2>'+actions+'</div>':(!PREVIEW_MODE?'<div class="card"><div class="good">No outstanding actions shown.</div></div>':''))+
  '<div class="card"><div class="sectionHead"><h2>Your season</h2><button class="sectionLink" data-home-tab="stats">View all ›</button></div><div style="margin-top:12px">'+statsHtml(x)+'</div></div>'+
  '<div class="card"><div class="sectionHead"><h2>Team form</h2><button class="sectionLink" data-home-tab="team">Fixtures ›</button></div>'+(form?'<div class="formStrip">'+form+'</div><div class="muted">Oldest to newest · last five completed fixtures available</div>':'<div class="muted">No completed results available yet.</div>')+'</div>'+
