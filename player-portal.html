@@ -134,6 +134,39 @@ body.player-portal #achievementDialog{background:#1e293b;color:#f8fafc;border:1p
 body.player-portal #achievementDialog::backdrop{background:#020617b8}
 body.player-portal .achievementDialogHead{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-17px;background:#1e293b;padding:8px 0;z-index:1}
 body.player-portal #achievementDialog h3{font-size:15px;margin-top:22px;color:#e2e8f0}
+</style><style>
+body.player-portal #availability .card{padding:15px!important}
+body.player-portal #availability h2:after{display:none}
+body.player-portal .availLabel{display:block;color:#a8b8cc;font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+body.player-portal .availFixture{font-size:14px!important}
+body.player-portal .availMatch{margin-top:12px;background:#101827;border:1px solid #334155;border-radius:13px;padding:14px}
+body.player-portal .availMatch>strong{display:block;color:#f8fafc;font-size:17px;margin-bottom:5px}
+body.player-portal .availChoice{margin:13px 0 9px;gap:7px}
+body.player-portal .availBtn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:750;min-height:48px;padding:10px 5px;border:1px solid #475569!important;background:#1e293b!important;color:#e2e8f0!important}
+body.player-portal .availBtn svg,body.player-portal .availGroup svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.player-portal .availBtn.yes.selected{background:#123527!important;color:#86efac!important;border-color:#4ade80!important}
+body.player-portal .availBtn.no.selected{background:#452526!important;color:#fca5a5!important;border-color:#f87171!important}
+body.player-portal .availResponse{font-size:12px;color:#a8b8cc;text-align:center;font-weight:700;min-height:18px}
+body.player-portal .availResponse.yes{color:#86efac}
+body.player-portal .availResponse.no{color:#fca5a5}
+body.player-portal .availTeamHeading{margin:19px 0 8px;font-size:15px}
+body.player-portal .availSummary{gap:7px;margin:0 0 12px}
+body.player-portal .availCount{padding:11px 4px;font-size:10px}
+body.player-portal .availCount b{font-size:23px;line-height:1.1;margin-bottom:5px}
+body.player-portal .availCount.yes b{color:#86efac}
+body.player-portal .availCount.no b{color:#fca5a5}
+body.player-portal .availCount.wait b{color:#fde68a}
+body.player-portal .availGroup{border:1px solid #334155;border-radius:11px;background:#101827;padding:0;margin:7px 0}
+body.player-portal .availGroup summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px;cursor:pointer;list-style:none;font-size:13px}
+body.player-portal .availGroup summary::-webkit-details-marker{display:none}
+body.player-portal .availGroup summary svg{color:#94a3b8}
+body.player-portal .availGroup[open] summary svg{transform:rotate(90deg)}
+body.player-portal .availGroupCount{margin-left:auto;color:#a8b8cc;font-weight:750}
+body.player-portal .availDot{width:8px;height:8px;border-radius:50%;background:#fbbf24;flex:none}
+body.player-portal .availGroup.yes .availDot{background:#4ade80}
+body.player-portal .availGroup.no .availDot{background:#f87171}
+body.player-portal .availNames{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0 11px 8px}
+body.player-portal .availName{border:0;border-top:1px solid #334155;background:transparent;border-radius:0;font-size:13px;padding:9px 0;font-weight:600;overflow-wrap:anywhere}
 </style></head>
 <body class="player-portal"><div class="wrap fpa-page">
 <div id="loading" class="card loading"><h2>Player Portal</h2><div class="muted">Loading…</div></div>
@@ -245,14 +278,14 @@ function renderAvailability(){
  const selected=availabilitySelectedFixture()||list[0],viewer=availabilityViewer();
  const mineYes=(selected.available||[]).some(p=>p.player_id===viewer),mineNo=(selected.unavailable||[]).some(p=>p.player_id===viewer);
  const opts=list.map(f=>'<option value="'+f.fixture_id+'" '+(f.fixture_id===selected.fixture_id?'selected':'')+'>'+esc(fmtDate(f.kick_off)+' · '+(f.competition||'Fixture')+' · '+f.opponent)+'</option>').join('');
- body.innerHTML='<select id="availabilityFixture" class="availFixture">'+opts+'</select>'+
-   '<div class="muted" style="margin-top:9px">Are you available for this match?</div>'+
-   '<div class="availChoice"><button class="availBtn yes '+(mineYes?'selected':'')+'" data-avail-answer="true">✅ Available</button><button class="availBtn no '+(mineNo?'selected':'')+'" data-avail-answer="false">❌ Unavailable</button></div>'+
-   '<div id="availabilityStatus" class="muted">'+(mineYes?'You are marked available.':mineNo?'You are marked unavailable.':'You have not answered yet.')+'</div>'+
-   '<div class="availSummary"><div class="availCount"><b>'+Number(selected.available_count||0)+'</b>Available</div><div class="availCount"><b>'+Number(selected.unavailable_count||0)+'</b>Unavailable</div><div class="availCount"><b>'+Number(selected.no_response_count||0)+'</b>No response</div></div>'+
-   '<div class="availGroup"><b>✅ Available</b><div class="availNames">'+availabilityNames(selected.available)+'</div></div>'+
-   '<div class="availGroup"><b>❌ Unavailable</b><div class="availNames">'+availabilityNames(selected.unavailable)+'</div></div>'+
-   '<div class="availGroup"><b>⏳ No response</b><div class="availNames">'+availabilityNames(selected.no_response)+'</div></div>';
+ const summary=[['yes','Available',selected.available_count,selected.available],['no','Unavailable',selected.unavailable_count,selected.unavailable],['wait','No response',selected.no_response_count,selected.no_response]];
+ const response=mineYes?'Available':mineNo?'Unavailable':'Not answered';
+ body.innerHTML='<label class="availLabel" for="availabilityFixture">Choose match</label><select id="availabilityFixture" class="availFixture">'+opts+'</select>'+
+   '<div class="availMatch"><span class="availLabel">Your response</span><strong>'+esc(selected.opponent||'Upcoming match')+'</strong><span class="muted">'+esc(fmtDate(selected.kick_off))+' · '+esc(selected.venue||selected.competition||'Fixture')+'</span>'+
+   '<div class="availChoice"><button class="availBtn yes '+(mineYes?'selected':'')+'" data-avail-answer="true" aria-pressed="'+mineYes+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Available</button><button class="availBtn no '+(mineNo?'selected':'')+'" data-avail-answer="false" aria-pressed="'+mineNo+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Unavailable</button></div>'+
+   '<div id="availabilityStatus" role="status" class="availResponse '+(mineYes?'yes':mineNo?'no':'wait')+'">'+esc(response)+'</div></div>'+
+   '<h3 class="availTeamHeading">Team availability</h3><div class="availSummary">'+summary.map(([key,label,count])=>'<div class="availCount '+key+'"><b>'+Number(count||0)+'</b>'+label+'</div>').join('')+'</div>'+
+   summary.map(([key,label,count,players])=>'<details class="availGroup '+key+'"><summary><span class="availDot"></span><b>'+label+'</b><span class="availGroupCount">'+Number(count||0)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><div class="availNames">'+availabilityNames(players)+'</div></details>').join('');
  setTimeout(()=>{const sel=$('availabilityFixture');if(sel)sel.onchange=renderAvailability;document.querySelectorAll('[data-avail-answer]').forEach(b=>b.onclick=()=>setAvailability(b.dataset.availAnswer==='true',b))},0)
 }
 async function loadAvailability(){
