@@ -40,6 +40,7 @@
 .muted2{color:#6d7d8d;font-size:13px}
 .kv{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:15px}.kv span:nth-child(odd){color:#6d7d8d}
 iframe.pane{width:100%;border:0;display:block;min-height:480px;background:transparent}
+@media(max-width:760px){body.fpa-match-focus{height:100dvh;overflow:hidden!important}body.fpa-match-focus #fpaAppHead,body.fpa-match-focus .fpa-brand-foot,body.fpa-match-focus .hubhead{display:none!important}body.fpa-match-focus .fpa-page{padding:0 6px!important;width:100%!important;height:100dvh!important;max-width:none!important}body.fpa-match-focus #app{display:flex;flex-direction:column;height:100%;min-height:0}body.fpa-match-focus #tabs{margin:3px 0!important;flex:0 0 auto}body.fpa-match-focus #frameWrap{flex:1;min-height:0;overflow:hidden}body.fpa-match-focus iframe.pane{height:100%!important;min-height:0!important}}
 </style>
 <link rel="stylesheet" href="./manager-navy.css">
 </head>
@@ -73,9 +74,9 @@ const our=()=>away()?fx.away_score:fx.home_score, their=()=>away()?fx.home_score
 async function safe(p){try{const r=await p;return r.error?{data:null}:r}catch(e){return {data:null}}}
 const gbp=p=>'£'+(p/100).toFixed(p%100?2:0);
 function paneUrl(t){return './'+PAGES[t]+'?fixture='+encodeURIComponent(FID)+'&team='+encodeURIComponent(ctx.team.id)+'&embed=1'+(t==='subs'?'&version=credit-20261106':'')}
-function autosize(){const f=$('pane');clearInterval(timer);timer=setInterval(()=>{try{const d=f.contentDocument;if(!d||!d.body)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(Math.abs(h-f.offsetHeight)>4)f.style.height=h+'px'}catch(e){}},400)}
+function autosize(){const f=$('pane');clearInterval(timer);timer=setInterval(()=>{try{const d=f.contentDocument;if(!d||!d.body)return;if(tab==='match'&&window.matchMedia('(max-width:760px)').matches)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(Math.abs(h-f.offsetHeight)>4)f.style.height=h+'px'}catch(e){}},400)}
 function setTab(t){
-  tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  tab=t;document.body.classList.toggle('fpa-match-focus',t==='match');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
   $('overview').classList.toggle('hidden',t!=='overview');$('frameWrap').classList.toggle('hidden',t==='overview');
   try{history.replaceState(null,'',location.pathname+'?fixture='+encodeURIComponent(FID)+'&team='+encodeURIComponent(ctx.team.id)+'&tab='+t)}catch(e){}
   if(t==='overview'){clearInterval(timer);renderOverview();return}
