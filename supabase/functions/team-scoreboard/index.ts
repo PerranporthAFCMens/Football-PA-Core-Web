@@ -120,10 +120,10 @@ Deno.serve(async (req: Request) => {
 
     const [{data:state},{data:events}] = await Promise.all([
       sb.from("match_states").select("phase,elapsed_seconds,running,home_score,away_score,updated_at,match_started_at,running_started_at,formation,current_xi,lineup_positions").eq("fixture_id",fixture.id).maybeSingle(),
-      sb.from("match_events").select("event_type,player_id,minute,team_side,created_at").eq("fixture_id",fixture.id).eq("event_type","goal").order("created_at")
+      sb.from("match_events").select("event_type,player_id,related_player_id,minute,team_side,created_at,details").eq("fixture_id",fixture.id).eq("event_type","goal").order("created_at")
     ]);
 
-    const ids=[...new Set((events||[]).map(e=>e.player_id).filter(Boolean))];
+    const ids=[...new Set((events||[]).flatMap(e=>[e.player_id,e.related_player_id]).filter(Boolean))];
     let names=new Map<string,string>();
     if(ids.length){
       const {data:ps}=await sb.from("players").select("id,display_name").in("id",ids);
@@ -135,6 +135,7 @@ Deno.serve(async (req: Request) => {
     const scorers=(events||[]).map(e=>({
       side:e.team_side==="us"?(ourHome?"home":"away"):(ourHome?"away":"home"),
       name:e.player_id?names.get(e.player_id)||null:null,
+      assister:e.team_side==="us"&&!e.details?.own_goal&&e.related_player_id?names.get(e.related_player_id)||null:null,
       minute:e.minute
     }));
 
