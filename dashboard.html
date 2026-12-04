@@ -172,7 +172,7 @@ function render(){
  }).join(''):'<div class="empty">No goals or assists recorded for these filters yet.</div>';
 
  const apps=new Map();
- const playedBy=new Map();const addPlayed=(id,fixtureId)=>{if(!id)return;if(!playedBy.has(id))playedBy.set(id,new Set());playedBy.get(id).add(fixtureId)};ln.filter(x=>x.starter).forEach(x=>addPlayed(x.player_id,x.fixture_id));sbx.forEach(x=>addPlayed(x.player_on_id,x.fixture_id));playedBy.forEach((games,id)=>apps.set(id,games.size));reportSet('appearances',['Player','Apps','% of games'],rankAll(apps).map(x=>[x.name,x.value,fs.length?Math.round(100*x.value/fs.length)+'%':'—']));
+ const playedBy=new Map();const addPlayed=(id,fixtureId)=>{if(!id)return;if(!playedBy.has(id))playedBy.set(id,new Set());playedBy.get(id).add(fixtureId)};ln.filter(x=>x.starter).forEach(x=>addPlayed(x.player_id,x.fixture_id));sbx.forEach(x=>addPlayed(x.player_on_id,x.fixture_id));playedBy.forEach((games,id)=>apps.set(id,games.size));reportSet('appearances',['Player','Apps','% of games'],allPlayerIds.map(id=>({name:playerName(id)+(players.some(p=>p.id===id&&p.rosterActive!==false)?'':' (former)'),value:apps.get(id)||0})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name)).map(x=>[x.name,x.value,fs.length?Math.round(100*x.value/fs.length)+'%':'—']));
  $('appearances').innerHTML=rankHtml([...apps].map(([id,value])=>({name:playerName(id),value})).sort((a,b)=>b.value-a.value),'No lineup data recorded yet.');
 
  const teamGoals=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us');
