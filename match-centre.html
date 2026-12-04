@@ -140,7 +140,7 @@ const $=id=>document.getElementById(id);let club,team,season,teamSettings={},pla
 const formations11={
 '4-2-3-1':[{k:'gk',x:50,y:91},{k:'lb',x:16,y:73},{k:'lcb',x:38,y:77},{k:'rcb',x:62,y:77},{k:'rb',x:84,y:73},{k:'lcm',x:36,y:56},{k:'rcm',x:64,y:56},{k:'lw',x:18,y:32},{k:'am',x:50,y:33},{k:'rw',x:82,y:32},{k:'st',x:50,y:14}],
 '4-3-3':[{k:'gk',x:50,y:91},{k:'lb',x:16,y:73},{k:'lcb',x:38,y:77},{k:'rcb',x:62,y:77},{k:'rb',x:84,y:73},{k:'lcm',x:28,y:43},{k:'cm',x:50,y:51},{k:'rcm',x:72,y:43},{k:'lw',x:20,y:27},{k:'st',x:50,y:14},{k:'rw',x:80,y:27}],
-'4-4-2':[{k:'gk',x:50,y:91},{k:'lb',x:16,y:73},{k:'lcb',x:38,y:77},{k:'rcb',x:62,y:77},{k:'rb',x:84,y:73},{k:'lm',x:16,y:43},{k:'lcm',x:39,y:46},{k:'rcm',x:61,y:46},{k:'rm',x:84,y:43},{k:'lst',x:38,y:19},{k:'rst',x:62,y:19}],
+'4-4-2':[{k:'gk',x:50,y:91},{k:'lb',x:16,y:73},{k:'lcb',x:38,y:77},{k:'rcb',x:62,y:77},{k:'rb',x:84,y:73},{k:'lm',x:16,y:35},{k:'lcm',x:39,y:38},{k:'rcm',x:61,y:38},{k:'rm',x:84,y:35},{k:'lst',x:38,y:19},{k:'rst',x:62,y:19}],
 '3-5-2':[{k:'gk',x:50,y:91},{k:'lcb',x:26,y:74},{k:'cb',x:50,y:78},{k:'rcb',x:74,y:74},{k:'lwb',x:12,y:46},{k:'lcm',x:34,y:49},{k:'cm',x:50,y:40},{k:'rcm',x:66,y:49},{k:'rwb',x:88,y:46},{k:'lst',x:38,y:19},{k:'rst',x:62,y:19}]};
 const formations7={
 '2-3-1':[{k:'gk',x:50,y:91},{k:'lb',x:30,y:70},{k:'rb',x:70,y:70},{k:'lm',x:20,y:45},{k:'cm',x:50,y:51},{k:'rm',x:80,y:45},{k:'st',x:50,y:18}],
@@ -182,7 +182,7 @@ async function loadMatch(){
  state={phase:db.phase||'PRE-MATCH',seconds:Number(db.seconds||0),running:!!db.running,home:Number(db.home??fixture.home_score??0),away:Number(db.away??fixture.away_score??0),formation:formations[db.formation]?db.formation:Object.keys(formations)[0],xi:loadedXi,positions:d.positions||{},events:loadedEvents,subs:loadedSubs,match_started_at:db.match_started_at||null,running_started_at:db.running_started_at||null};stateVersion=db.updated_at||'';
  lineupSaved=Object.values(startingXi).filter(Boolean).length>0;
  resetClockAnchor(state.seconds);
- ensureFormation(!Object.keys(state.xi).length);
+ upgrade442Defaults();ensureFormation(!Object.keys(state.xi).length);
  $('saveState').textContent=Object.keys(db).length?'Saved':'Ready'
 }
 function eventFromDb(x){const p=playerById(x.player_id),a=playerById(x.related_player_id);const type=x.type||'note',icon=type==='goal'?'⚽':type==='yellow'?'🟨':type==='red'?'🟥':type==='substitution'?'🔁':'•',captureAssists=teamSettings.capture_assists!==false;let text;if(type==='goal'&&x.details?.own_goal){text=x.details?.label||'Own goal · scored by opposition'}else if(type==='goal'&&!captureAssists){text='Goal · '+(p?.display_name||'Player');if(x.details?.goal_zone_label)text+=' · '+x.details.goal_zone_label;if(x.details?.touches!=null&&x.details.touches!==''&&Number.isFinite(Number(x.details.touches)))text+=' · '+x.details.touches+(Number(x.details.touches)===1?' touch':' touches')}else{text=x.details?.label||((type==='goal'?'Goal':type==='yellow'?'Yellow card':type==='red'?'Red card':type)+' · '+(p?.display_name||'Player'));if(type==='goal'&&a&&!x.details?.label)text+=' · assist '+a.display_name}return{id:x.id||'',type,icon,text,time:formatMinute(x.minute,x.stoppage_minute),player_id:x.player_id||'',related_player_id:x.related_player_id||'',minute:Number(x.minute||0),stoppage_minute:Number(x.stoppage_minute||0),team_side:x.team_side||'us',zone:x.zone||'',details:x.details||{},created_at:x.created_at||'',updated_at:x.updated_at||''}}
@@ -193,6 +193,7 @@ function renderHeader(){if(club.primary_colour)document.documentElement.style.se
 function clampPitchPct(v,fallback){const n=Number(v);return Number.isFinite(n)?Math.max(5,Math.min(95,n)):fallback}
 function lineupPosition(slot){const p=state?.positions?.[slot.k]||{};return{x:clampPitchPct(p.x,slot.x),y:clampPitchPct(p.y,slot.y)}}
 function isCustomFormation(){const slots=formations[state?.formation]||[];return slots.some(slot=>{const p=lineupPosition(slot);return Math.hypot(p.x-slot.x,p.y-slot.y)>0.75})}
+function upgrade442Defaults(){if(state.formation!=='4-4-2'||state.phase!=='PRE-MATCH'||isFinal(fixture))return;const old={lm:49,lcm:54,rcm:54,rm:49},previous={lm:43,lcm:46,rcm:46,rm:43};const slots=formations[state.formation];const positions=state.positions||{};const matches=ys=>slots.every(slot=>{const p=positions[slot.k];return !p||(Math.abs(Number(p.x)-slot.x)<.76&&Math.abs(Number(p.y)-(ys[slot.k]??slot.y))<.76)});if(matches(old)||matches(previous)){for(const slot of slots){positions[slot.k]={x:slot.x,y:slot.y}}state.positions=positions}}
 function formationDisplay(){return isCustomFormation()?'Custom':state.formation}
 function ensureFormation(initial=false,resetPositions=false){
  const slots=formations[state.formation],oldXi={...(state.xi||{})},oldPositions={...(state.positions||{})},next={},used=new Set();
