@@ -142,7 +142,7 @@ Deno.serve(async (req: Request) => {
     const awayName=ourHome?fixture.opponent:(club.short_name||team.name);
     const currentHome=state?.home_score ?? fixture.home_score ?? 0;
     const currentAway=state?.away_score ?? fixture.away_score ?? 0;
-    const lineup=await publicLineup(sb,fixture,state).catch(()=>null);
+    const lineup=team.id==='d5bcdf95-40a2-4596-b044-e9c8bcabecbc'?await publicLineup(sb,fixture,state).catch(()=>null):null;
     const liveState=state?{phase:state.phase,elapsed_seconds:state.elapsed_seconds,running:state.running,home_score:state.home_score,away_score:state.away_score,updated_at:state.updated_at,match_started_at:state.match_started_at,running_started_at:state.running_started_at}:null;
     if(liveState?.running&&liveState?.running_started_at){
       const delta=Math.max(0,Math.floor((now.getTime()-new Date(liveState.running_started_at).getTime())/1000));
