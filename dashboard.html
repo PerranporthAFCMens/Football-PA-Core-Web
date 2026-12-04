@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3f8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
 <title>Team Dashboard · Football PA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./core-client.js"></script>
@@ -20,10 +20,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}.fpa-page{min-width:0!impo
 .contribRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid #eef2f5}.contribRow:first-child{border-top:0}.contribRow strong{font-size:13px}.contribRow small{color:var(--muted)}.contribNum{font-size:13px;font-weight:900}.dash-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dash-tab{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;font-weight:900;color:var(--ink);cursor:pointer}.dash-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}.view.hidden{display:none!important}.zonePitch{position:relative;width:100%;max-width:430px;aspect-ratio:1.30/1;background:#528844;border:3px solid #d9e8d2;border-radius:8px;overflow:hidden;margin:auto}.zonePitchSvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}.zoneCell{position:absolute;border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:900;z-index:2;text-shadow:0 1px 2px #000}.zoneCell b{font-size:20px;line-height:1}.zoneCell small{font-size:8px;opacity:.9;margin-top:2px}.z1{left:37%;top:0;width:26%;height:12%}.z2{left:37%;top:12%;width:26%;height:11%}.z3{left:37%;top:23%;width:26%;height:13%}.z4{left:20%;top:0;width:17%;height:36%}.z5{left:63%;top:0;width:17%;height:36%}.z6{left:0;top:0;width:20%;height:36%}.z7{left:80%;top:0;width:20%;height:36%}.z8{left:20%;top:36%;width:60%;height:26%}.z9{left:0;top:36%;width:20%;height:64%}.z10{left:20%;top:62%;width:60%;height:38%}.z11{left:80%;top:36%;width:20%;height:64%}.zonePitch.zones-10 .z1{left:37%;top:0;width:26%;height:12%}.zonePitch.zones-10 .z2{left:37%;top:12%;width:26%;height:23%}.zonePitch.zones-10 .z3{left:20%;top:0;width:17%;height:35%}.zonePitch.zones-10 .z4{left:63%;top:0;width:17%;height:35%}.zonePitch.zones-10 .z5{left:0;top:0;width:20%;height:35%}.zonePitch.zones-10 .z6{left:80%;top:0;width:20%;height:35%}.zonePitch.zones-10 .z7{left:20%;top:35%;width:60%;height:25%}.zonePitch.zones-10 .z8{left:0;top:35%;width:20%;height:65%}.zonePitch.zones-10 .z9{left:20%;top:60%;width:60%;height:40%}.zonePitch.zones-10 .z10{left:80%;top:35%;width:20%;height:65%}.zoneKey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:9px;font-size:10px;color:var(--muted)}.playerTable tbody tr{cursor:pointer}.playerTable tbody tr:hover td{background:#f7f9fb}.playerTable tbody tr.selected td{background:#eef4fb}.playerTable tbody tr.selected .playerCol{background:#eef4fb}.player-detail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}.player-detail-name{font-size:24px;font-weight:900}.player-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}.player-kpi{border:1px solid #e5ebf1;border-radius:12px;padding:11px;text-align:center}.player-kpi b{display:block;font-size:21px}.player-kpi span{display:block;font-size:8px;font-weight:900;color:var(--muted);margin-top:4px;letter-spacing:.06em}.player-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.player-tools select{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;font:inherit}.playerModal{position:fixed;inset:0;background:#071a2db8;z-index:60;display:grid;place-items:center;padding:14px}.playerModal.hidden{display:none}.playerModalCard{width:min(920px,100%);max-height:90vh;overflow:auto;background:#f6f9fc;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 70px #0005;padding:14px}.playerModalHead{display:flex;justify-content:flex-end;margin-bottom:4px}.playerModalClose{border:0;border-radius:999px;width:42px;height:42px;background:#fff;font-size:22px;font-weight:900;cursor:pointer}.playerModalGrid{display:grid;gap:12px}
 .legend{display:flex;gap:12px;font-size:10px;color:var(--muted);font-weight:800;margin-top:-5px;margin-bottom:7px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.legend .g{background:var(--blue)}.legend .c{background:#d65a5a}.playerTable{width:100%;border-collapse:separate;border-spacing:0;min-width:560px}.playerTable th,.playerTable td{background:#fff}.playerTable thead th{background:#eef0f2}.playerTable .playerCol{position:sticky;left:0;z-index:3;width:118px;min-width:118px;max-width:118px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.playerTable thead .playerCol{z-index:5;background:#eef0f2}.playerTable tbody .playerCol{background:#fff;box-shadow:8px 0 10px -10px #10203388}.playerTable tbody tr:nth-child(even) .playerCol{background:#fff}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.dash-title{font-size:24px}.panel{padding:14px}.kpi b{font-size:22px}.dash-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dash-filters select{width:100%;min-width:0}.playerTableWrap{max-width:calc(100vw - 46px)}.player-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.zoneKey{grid-template-columns:1fr}.zoneCell b{font-size:17px}}
-.appearanceOpen{border:0;background:transparent;color:var(--blue);font:inherit;font-size:12px;font-weight:900;cursor:pointer;padding:7px 0;touch-action:manipulation}.appearanceOpen:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.appearanceReportIntro{margin:2px 0 12px;color:var(--muted);font-size:13px}.appearanceTable{width:100%;border-collapse:collapse;font-size:13px}.appearanceTable th{text-align:left;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding:10px 6px}.appearanceTable th:not(:first-child),.appearanceTable td:not(:first-child){text-align:right}.appearanceTable td{padding:12px 6px;border-bottom:1px solid #e5ebf1}.appearanceTable td:first-child{font-weight:800}.appearanceTable .appPct{font-weight:900;color:var(--blue)}.appearanceTable .former{font-size:10px;color:var(--muted);font-weight:500}.appearanceModalCard{width:min(600px,100%)}.appearanceReportTitle{font-size:23px;margin:0}@media(max-width:480px){.appearanceTable th,.appearanceTable td{padding:11px 4px}.appearanceModalCard{padding:12px}}
+.reportHeading{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:40px}.reportHeading:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.reportHeading .reportHint{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap;font-weight:700}.fullReport{width:min(720px,calc(100% - 24px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff);color:var(--ink);overflow:auto}.fullReport::backdrop{background:#071a2db8}.reportTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px;background:inherit;border-bottom:1px solid var(--line)}.reportTop h2{font-size:18px;margin:0}.reportClose{border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}.reportContent{padding:12px 16px;overflow-x:auto}.reportTable{width:100%;border-collapse:collapse;font-size:13px;white-space:normal}.reportTable th,.reportTable td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.reportTable th{font-weight:800}.reportTable td:last-child,.reportTable th:last-child{text-align:right}.manager-navy .fullReport{background:#172438;color:#f1f5f9}.reportFilters{font-size:12px;color:var(--muted);margin-bottom:10px}
 </style>
+<link rel="stylesheet" href="./manager-navy.css">
 </head>
-<body>
+<body class="manager-navy">
 <main class="fpa-page">
 <div id="loading" class="fpa-card" style="padding:28px;text-align:center">Loading team dashboard…</div>
 <div id="app" class="dashboard hidden">
@@ -62,7 +63,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}.fpa-page{min-width:0!impo
     </section>
 
     <section class="grid2">
-      <article class="fpa-card panel"><div class="player-tools"><h2 style="margin:0">Player appearances</h2><button type="button" id="openAppearances" class="appearanceOpen">View all →</button></div><div id="appearances"></div></article>
+      <article class="fpa-card panel"><h2>Player appearances</h2><div id="appearances"></div></article>
       <article class="fpa-card panel"><h2>Goal timing</h2><div id="goalTiming"></div></article>
     </section>
 
@@ -86,16 +87,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}.fpa-page{min-width:0!impo
   </div>
 </div>
 </main>
-<div id="appearancesModal" class="playerModal hidden" role="dialog" aria-modal="true" aria-labelledby="appearancesTitle">
-  <div class="playerModalCard appearanceModalCard">
-    <div class="playerModalHead"><button id="closeAppearances" class="playerModalClose" aria-label="Close appearances report">×</button></div>
-    <section class="fpa-card panel">
-      <h2 id="appearancesTitle" class="appearanceReportTitle">Player appearances</h2>
-      <p id="appearancesIntro" class="appearanceReportIntro"></p>
-      <div id="appearancesReport"></div>
-    </section>
-  </div>
-</div>
 <div id="playerModal" class="playerModal hidden" role="dialog" aria-modal="true" aria-labelledby="playerModalName">
   <div class="playerModalCard">
     <div class="playerModalHead"><button id="closePlayerModal" class="playerModalClose" aria-label="Close player stats">×</button></div>
@@ -112,6 +103,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}.fpa-page{min-width:0!impo
     </div>
   </div>
 </div>
+<dialog id="fullReport" class="fullReport" aria-labelledby="reportTitle"><div class="reportTop"><h2 id="reportTitle">Full report</h2><button type="button" class="reportClose" id="closeReport">Close</button></div><div class="reportContent"><div class="reportFilters" id="reportFilters"></div><div id="reportRows"></div></div></dialog>
 <script>
 const sb=FootballPAClient;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,6 +117,12 @@ function rankHtml(rows,empty='No data yet.'){
  if(!rows.length)return '<div class="empty">'+empty+'</div>';const max=Math.max(1,...rows.map(x=>x.value));
  return rows.slice(0,8).map(x=>'<div class="rankRow"><div class="rankName">'+esc(x.name)+'</div><div class="track"><div class="fill" style="width:'+((x.value/max)*100)+'%"></div></div><div class="rankVal">'+x.value+'</div></div>').join('');
 }
+const reports=new Map();
+function reportSet(id,headers,rows){reports.set(id,{headers,rows})}
+function reportRank(id,rows,metric){reportSet(id,['Player',metric],rows.map(x=>[x.name,x.value]))}
+function reportOpen(id){const data=reports.get(id);if(!data)return;const button=document.querySelector('[data-report="'+id+'"]');$('reportTitle').textContent=button?.dataset.title||'Full report';$('reportFilters').textContent=[ $('dashSub').textContent,$('competitionFilter').selectedOptions[0]?.textContent,$('venueFilter').selectedOptions[0]?.textContent].filter(Boolean).join(' · ');$('reportRows').innerHTML=data.rows.length?'<table class="reportTable"><thead><tr>'+data.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+data.rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="empty">No data for these filters.</div>';$('fullReport').showModal()}
+function reportInit(){document.querySelectorAll('#teamView h2,#playersView h2,#playerModal h2').forEach(h=>{const panel=h.closest('.panel'),id=panel?.querySelector('[id]:not(h2)')?.id;const target=h.closest('.contribHead')?'contributionsChart':h.closest('.player-tools')?'playerDataRows':id;if(!target)return;const title=h.textContent,b=document.createElement('button');b.type='button';b.className='reportHeading';b.dataset.report=target;b.dataset.title=title;b.textContent=title;const hint=document.createElement('span');hint.className='reportHint';hint.textContent='View all ›';b.append(hint);b.onclick=()=>reportOpen(target);h.replaceChildren(b)});$('closeReport').onclick=()=>$('fullReport').close();$('fullReport').addEventListener('click',e=>{if(e.target===$('fullReport'))$('fullReport').close()})}
+function reportGoals(id,goalEvents,kind,origin=false){if(kind==='zones'){const counts=Array(zoneLimit()+1).fill(0);goalEvents.forEach(e=>{const z=zoneNumber(e,origin);counts[z||0]++});const rows=Array.from({length:zoneLimit()},(_,i)=>['Zone '+(i+1),counts[i+1]]);if(counts[0])rows.push(['Not recorded',counts[0]]);reportSet(id,['Location','Count'],rows)}else if(kind==='types'){const counts=new Map();goalEvents.forEach(e=>{const k=e.details?.goal_type||'Other';counts.set(k,(counts.get(k)||0)+1)});reportSet(id,['Goal type','Goals'],[...counts].sort((a,b)=>b[1]-a[1]))}else{const pc=Number(ctx.settings?.period_count||2),pm=Number(ctx.settings?.period_minutes||45),counts=Array(pc).fill(0);goalEvents.forEach(e=>{const minute=Math.max(1,Number(e.minute||1));counts[Math.min(pc-1,Math.max(0,Math.floor((minute-1)/pm)))]++});reportSet(id,['Period','Goals'],counts.map((n,i)=>[pc===2?['1st half','2nd half'][i]:'Period '+(i+1),n]))}}
 function zoneLimit(){return String(ctx?.team?.match_format||'11-a-side').toLowerCase().includes('7')?10:11}
 function zoneLabels(){return Object.fromEntries(Array.from({length:zoneLimit()},(_,i)=>[i+1,'Zone '+(i+1)]))}
 function zoneNumber(e,origin=false){const v=origin?(e.details?.origin_zone??e.details?.assist_zone):e.zone;const n=Number(String(v??'').replace(/[^0-9]/g,''));return n>=1&&n<=zoneLimit()?n:null}
@@ -135,24 +133,8 @@ function setView(view){activeView=view;$('teamView').classList.toggle('hidden',v
 function trainingSessionsForWindow(){const sorted=[...sessions].sort((a,b)=>new Date(b.session_date)-new Date(a.session_date)),v=$('trainingWindow')?.value||'season';return v==='season'?sorted:sorted.slice(0,Math.max(1,Number(v)||4))}
 function trainingPercent(playerId){const chosen=trainingSessionsForWindow(),ids=new Set(chosen.map(s=>s.id));if(!chosen.length)return null;const present=new Set(attendance.filter(a=>a.player_id===playerId&&a.status==='present'&&ids.has(a.session_id)).map(a=>a.session_id)).size;return Math.round((present/chosen.length)*100)}
 function playerMetrics(p,ln,sbx,ev){const totalMins=Math.max(1,Number(ctx.settings?.period_count||2)*Number(ctx.settings?.period_minutes||45)),starts=new Set(ln.filter(x=>x.player_id===p.id&&x.starter).map(x=>x.fixture_id)),subOns=sbx.filter(x=>x.player_on_id===p.id),appearanceIds=new Set([...starts,...subOns.map(x=>x.fixture_id)]);let mins=0;for(const fixtureId of appearanceIds){let active=starts.has(fixtureId),currentOn=active?0:null;const timeline=[];sbx.filter(s=>s.fixture_id===fixtureId&&(s.player_on_id===p.id||s.player_off_id===p.id)).forEach(s=>timeline.push({kind:s.player_off_id===p.id?'off':'on',minute:Number(s.minute||0),stoppage:Number(s.stoppage_minute||0),at:String(s.created_at||'')}));ev.filter(e=>e.fixture_id===fixtureId&&e.player_id===p.id&&['red','red_card'].includes(String(e.event_type||'').toLowerCase())).forEach(e=>timeline.push({kind:'red',minute:Number(e.minute||0),stoppage:Number(e.stoppage_minute||0),at:String(e.created_at||'')}));timeline.sort((a,b)=>a.minute-b.minute||a.stoppage-b.stoppage||a.at.localeCompare(b.at));for(const item of timeline){const minute=Math.max(0,Math.min(totalMins,item.minute));if((item.kind==='off'||item.kind==='red')&&active&&currentOn!==null){mins+=Math.max(0,minute-currentOn);active=false;currentOn=null}else if(item.kind==='on'&&!active){active=true;currentOn=minute}}if(active&&currentOn!==null)mins+=Math.max(0,totalMins-currentOn)}const goals=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us'&&e.player_id===p.id).length,assists=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us'&&e.related_player_id===p.id).length;return{apps:appearanceIds.size,starts:starts.size,mins,goals,assists,trainingPct:trainingPercent(p.id)}}
-function appearanceRows(fs,ln,sbx){
- const played=new Set(fs.map(f=>f.id)),byPlayer=new Map();
- function include(playerId,fixtureId){if(!playerId||!played.has(fixtureId))return;if(!byPlayer.has(playerId))byPlayer.set(playerId,new Set());byPlayer.get(playerId).add(fixtureId)}
- ln.forEach(x=>include(x.player_id,x.fixture_id));sbx.forEach(x=>include(x.player_on_id,x.fixture_id));
- const ids=new Set([...players.map(p=>p.id),...byPlayer.keys()]);
- return [...ids].map(id=>({id,name:playerName(id),apps:byPlayer.get(id)?.size||0,former:!players.some(p=>p.id===id&&p.rosterActive!==false)}))
-  .sort((a,b)=>b.apps-a.apps||a.name.localeCompare(b.name));
-}
-function openAppearanceReport(){
- const fs=activeFixtures(),ids=new Set(fs.map(f=>f.id)),rows=appearanceRows(fs,lineups.filter(x=>ids.has(x.fixture_id)),subs.filter(x=>ids.has(x.fixture_id)));
- const total=fs.length;
- $('appearancesIntro').textContent='Across '+total+' completed '+(total===1?'match':'matches')+' in the selected dashboard filters. An appearance counts once per match, including rolling substitutions.';
- $('appearancesReport').innerHTML=rows.length?'<table class="appearanceTable"><thead><tr><th>Player</th><th>Apps</th><th>Games played</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+(r.former?' <span class="former">(former)</span>':'')+'</td><td>'+r.apps+'</td><td class="appPct">'+(total?Math.round(r.apps/total*100)+'%':'—')+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">No players recorded yet.</div>';
- $('appearancesModal').classList.remove('hidden');$('closeAppearances').focus();
-}
-function closeAppearanceReport(){$('appearancesModal').classList.add('hidden')}
 function closePlayerModal(){$('playerModal').classList.add('hidden');selectedPlayerId=null}
-function renderPlayerDetail(ln,sbx,ev){const p=players.find(x=>x.id===selectedPlayerId);if(!p)return;const captureAssists=ctx.settings?.capture_assists!==false,m=playerMetrics(p,ln,sbx,ev),goals=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us'&&e.player_id===p.id),assists=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us'&&e.related_player_id===p.id),training=m.trainingPct===null?'—':m.trainingPct+'%',stats=[['Apps',m.apps],['Starts',m.starts],['Minutes',m.mins],['Goals',m.goals]];if(captureAssists)stats.push(['Assists',m.assists]);stats.push(['Training',training]);$('playerDetail').innerHTML='<div class="player-detail-head"><div><div class="dash-kicker">Player dashboard</div><div id="playerModalName" class="player-detail-name">'+esc(p.display_name)+'</div></div></div><div class="player-kpis">'+stats.map(x=>'<div class="player-kpi"><b>'+x[1]+'</b><span>'+x[0].toUpperCase()+'</span></div>').join('')+'</div>';$('playerGoalZones').innerHTML=zonePitchHtml(goals,false);if(captureAssists)$('playerAssistZones').innerHTML=zonePitchHtml(assists,true);$('playerAssistZonesPanel').classList.toggle('hidden',!captureAssists);$('playerZoneGrid').style.gridTemplateColumns=captureAssists?'':'1fr';$('playerGoalTiming').innerHTML=timingHtml(goals);$('playerGoalTypes').innerHTML=goalTypeHtml(goals);$('playerModal').classList.remove('hidden')}
+function renderPlayerDetail(ln,sbx,ev){const p=players.find(x=>x.id===selectedPlayerId);if(!p)return;const captureAssists=ctx.settings?.capture_assists!==false,m=playerMetrics(p,ln,sbx,ev),goals=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us'&&e.player_id===p.id),assists=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us'&&e.related_player_id===p.id),training=m.trainingPct===null?'—':m.trainingPct+'%',stats=[['Apps',m.apps],['Starts',m.starts],['Minutes',m.mins],['Goals',m.goals]];if(captureAssists)stats.push(['Assists',m.assists]);stats.push(['Training',training]);$('playerDetail').innerHTML='<div class="player-detail-head"><div><div class="dash-kicker">Player dashboard</div><div id="playerModalName" class="player-detail-name">'+esc(p.display_name)+'</div></div></div><div class="player-kpis">'+stats.map(x=>'<div class="player-kpi"><b>'+x[1]+'</b><span>'+x[0].toUpperCase()+'</span></div>').join('')+'</div>';$('playerGoalZones').innerHTML=zonePitchHtml(goals,false);if(captureAssists)$('playerAssistZones').innerHTML=zonePitchHtml(assists,true);$('playerAssistZonesPanel').classList.toggle('hidden',!captureAssists);$('playerZoneGrid').style.gridTemplateColumns=captureAssists?'':'1fr';$('playerGoalTiming').innerHTML=timingHtml(goals);$('playerGoalTypes').innerHTML=goalTypeHtml(goals);reportGoals('playerGoalZones',goals,'zones');reportGoals('playerAssistZones',assists,'zones',true);reportGoals('playerGoalTiming',goals,'timing');reportGoals('playerGoalTypes',goals,'types');$('playerModal').classList.remove('hidden')}
 function render(){
  const captureAssists=ctx.settings?.capture_assists!==false,fs=activeFixtures(),ids=new Set(fs.map(f=>f.id)),ev=events.filter(e=>ids.has(e.fixture_id)),ln=lineups.filter(x=>ids.has(x.fixture_id)),sbx=subs.filter(x=>ids.has(x.fixture_id));
  document.querySelectorAll('.assistOnly').forEach(el=>el.classList.toggle('hidden',!captureAssists));$('scorerAssistGrid').style.gridTemplateColumns=captureAssists?'':'1fr';$('teamZoneGrid').style.gridTemplateColumns=captureAssists?'':'1fr';
@@ -161,6 +143,7 @@ function render(){
  const vals=[[fs.length,'PLAYED'],[w,'WINS'],[d,'DRAWS'],[l,'LOSSES'],[gf,'GOALS'],[ga,'CONCEDED']];
  $('kpis').innerHTML=vals.map(v=>'<div class="fpa-card kpi"><b>'+v[0]+'</b><span>'+v[1]+'</span></div>').join('');
 
+ const matchReportRows=[...fs].sort((a,b)=>new Date(b.kick_off)-new Date(a.kick_off)).map(f=>[new Date(f.kick_off).toLocaleDateString('en-GB'),f.opponent,f.venue||'',ourScore(f)+'–'+oppScore(f),ourScore(f)>oppScore(f)?'W':ourScore(f)===oppScore(f)?'D':'L']);reportSet('form',['Date','Opponent','Venue','Score','Result'],matchReportRows);reportSet('matchBars',['Date','Opponent','Venue','Score','Result'],matchReportRows);reportSet('venueSplit',['Venue','Played','Won','Drawn','Lost','GF','GA'],['home','away','neutral'].map(v=>{const xs=fs.filter(f=>f.venue===v);return[v,xs.length,xs.filter(f=>ourScore(f)>oppScore(f)).length,xs.filter(f=>ourScore(f)===oppScore(f)).length,xs.filter(f=>ourScore(f)<oppScore(f)).length,xs.reduce((n,f)=>n+ourScore(f),0),xs.reduce((n,f)=>n+oppScore(f),0)]}));
  const recent=[...fs].sort((a,b)=>new Date(b.kick_off)-new Date(a.kick_off)).slice(0,8).reverse();
  $('form').innerHTML=recent.length?'<div class="formline">'+recent.map(f=>{const a=ourScore(f),b=oppScore(f),r=a>b?'w':a===b?'d':'l';return '<div class="formDot '+r+'" title="'+esc(f.opponent)+' '+a+'-'+b+'">'+r.toUpperCase()+'</div>'}).join('')+'</div>':'<div class="empty">No completed matches yet.</div>';
 
@@ -175,6 +158,7 @@ function render(){
  ev.filter(e=>e.event_type==='goal'&&e.team_side==='us').forEach(e=>{if(e.player_id)goalMap.set(e.player_id,(goalMap.get(e.player_id)||0)+1);if(e.related_player_id)assistMap.set(e.related_player_id,(assistMap.get(e.related_player_id)||0)+1)});
  $('scorers').innerHTML=rankHtml([...goalMap].map(([id,value])=>({name:playerName(id),value})).sort((a,b)=>b.value-a.value),'No goalscorer data recorded yet.');
  $('assists').innerHTML=rankHtml([...assistMap].map(([id,value])=>({name:playerName(id),value})).sort((a,b)=>b.value-a.value),'No assist data recorded yet.');
+ const allPlayerIds=[...new Set([...players.map(p=>p.id),...goalMap.keys(),...assistMap.keys(),...ln.map(x=>x.player_id),...sbx.map(x=>x.player_on_id)].filter(Boolean))];const rankAll=map=>allPlayerIds.map(id=>({name:playerName(id),value:map.get(id)||0})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name));reportRank('scorers',rankAll(goalMap),'Goals');reportRank('assists',rankAll(assistMap),'Assists');reportSet('contributionsChart',['Player','Goals','Assists','Total'],allPlayerIds.map(id=>[playerName(id),goalMap.get(id)||0,assistMap.get(id)||0,(goalMap.get(id)||0)+(assistMap.get(id)||0)]).sort((a,b)=>b[3]-a[3]||b[1]-a[1]||a[0].localeCompare(b[0])));
  const contributionRows=[...new Set([...goalMap.keys(),...assistMap.keys()])]
    .map(id=>({name:playerName(id),goals:goalMap.get(id)||0,assists:assistMap.get(id)||0}))
    .map(x=>({...x,total:x.goals+x.assists}))
@@ -187,16 +171,18 @@ function render(){
    return '<div class="contribChartRow" title="'+title+'"><span class="contribPlayer">'+esc(x.name)+'</span><div class="contribTrack"><span class="contribSegment goals" style="width:'+goalPct+'%"></span><span class="contribSegment assists" style="width:'+assistPct+'%"></span></div><strong class="contribTotal">'+x.total+'</strong></div>';
  }).join(''):'<div class="empty">No goals or assists recorded for these filters yet.</div>';
 
- const appearanceSummary=appearanceRows(fs,ln,sbx).filter(x=>x.apps>0);
- $('appearances').innerHTML=rankHtml(appearanceSummary.map(x=>({name:x.name,value:x.apps})),'No lineup data recorded yet.');
- if(!$('appearancesModal').classList.contains('hidden'))openAppearanceReport();
+ const apps=new Map();
+ const playedBy=new Map();const addPlayed=(id,fixtureId)=>{if(!id)return;if(!playedBy.has(id))playedBy.set(id,new Set());playedBy.get(id).add(fixtureId)};ln.filter(x=>x.starter).forEach(x=>addPlayed(x.player_id,x.fixture_id));sbx.forEach(x=>addPlayed(x.player_on_id,x.fixture_id));playedBy.forEach((games,id)=>apps.set(id,games.size));reportSet('appearances',['Player','Apps','% of games'],allPlayerIds.map(id=>({name:playerName(id)+(players.some(p=>p.id===id&&p.rosterActive!==false)?'':' (former)'),value:apps.get(id)||0})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name)).map(x=>[x.name,x.value,fs.length?Math.round(100*x.value/fs.length)+'%':'—']));
+ $('appearances').innerHTML=rankHtml([...apps].map(([id,value])=>({name:playerName(id),value})).sort((a,b)=>b.value-a.value),'No lineup data recorded yet.');
 
  const teamGoals=ev.filter(e=>e.event_type==='goal'&&e.team_side==='us');
+ reportGoals('goalTiming',teamGoals,'timing');reportGoals('teamGoalZones',teamGoals,'zones');reportGoals('teamAssistZones',teamGoals,'zones',true);reportGoals('teamGoalTypes',teamGoals,'types');
  $('goalTiming').innerHTML=timingHtml(teamGoals);
  $('teamGoalZones').innerHTML=zonePitchHtml(teamGoals,false);
  if(captureAssists)$('teamAssistZones').innerHTML=zonePitchHtml(teamGoals,true);
  $('teamGoalTypes').innerHTML=goalTypeHtml(teamGoals);
 
+ reportSet('playerDataRows',['Player','Apps','Starts','Minutes','Goals',...(captureAssists?['Assists']:[]),'Training %'],[...players].sort((a,b)=>playerName(a.id).localeCompare(playerName(b.id))).map(p=>{const m=playerMetrics(p,ln,sbx,ev);return [p.display_name,m.apps,m.starts,m.mins,m.goals,...(captureAssists?[m.assists]:[]),m.trainingPct===null?'—':m.trainingPct+'%']}));
  const playerRows=[...players].sort((a,b)=>Number(b.rosterActive)-Number(a.rosterActive)||(a.shirt_number??999)-(b.shirt_number??999)).map(p=>{const m=playerMetrics(p,ln,sbx,ev),first=p.first_name||String(p.display_name||'').split(' ')[0]||'Player',last=p.last_name||String(p.display_name||'').trim().split(' ').slice(1).join(' '),shortName=first+(last?' '+last.trim().charAt(0).toUpperCase()+'.':''),training=m.trainingPct===null?'—':m.trainingPct+'%',assistCell=captureAssists?'<td style="text-align:center">'+m.assists+'</td>':'';return '<tr data-player-id="'+p.id+'"><td class="playerCol" style="padding:9px 8px;border-bottom:1px solid #eef2f5;font-weight:800">'+esc(shortName)+(p.rosterActive?'':' <span title="Former player (historical stats retained)" style="font-size:10px;color:var(--muted);font-weight:600">(former)</span>')+'</td><td style="text-align:center">'+m.apps+'</td><td style="text-align:center">'+m.starts+'</td><td style="text-align:center">'+m.mins+'</td><td style="text-align:center">'+m.goals+'</td>'+assistCell+'<td style="text-align:center">'+training+'</td></tr>'});
  $('playerDataRows').innerHTML=playerRows.join('')||'<tr><td colspan="'+(captureAssists?7:6)+'" class="empty">No player data yet.</td></tr>';
  document.querySelectorAll('[data-player-id]').forEach(r=>r.onclick=()=>{selectedPlayerId=r.dataset.playerId;renderPlayerDetail(ln,sbx,ev)});
@@ -206,10 +192,19 @@ async function boot(){try{
  if(portalView){
    const teamId=qp.get('team');
    if(!teamId||!/^[0-9a-f-]{36}$/i.test(teamId))throw new Error('Open the dashboard from your Player Portal.');
-   let saved=null;
-   try{saved=JSON.parse(localStorage.getItem('fpa_portal_'+teamId)||'null')}catch{}
-   if(!saved?.token||!saved.expiresAt||saved.expiresAt<=Date.now())throw new Error('Player session expired. Return to the Player Portal and log in again.');
-   const result=await sb.rpc('player_portal_dashboard',{p_token:saved.token});
+   const previewPlayer=qp.get('preview_player');
+   let result;
+   if(previewPlayer){
+     if(!/^[0-9a-f-]{36}$/i.test(previewPlayer))throw new Error('Invalid player preview link.');
+     const {data:{session}}=await sb.auth.getSession();
+     if(!session)throw new Error('Manager session expired. Return to the Player Portal and sign in again.');
+     result=await sb.rpc('preview_player_dashboard',{p_team_id:teamId,p_player_id:previewPlayer});
+   }else{
+     let saved=null;
+     try{saved=JSON.parse(localStorage.getItem('fpa_portal_'+teamId)||'null')}catch{}
+     if(!saved?.token||!saved.expiresAt||saved.expiresAt<=Date.now())throw new Error('Player session expired. Return to the Player Portal and log in again.');
+     result=await sb.rpc('player_portal_dashboard',{p_token:saved.token});
+   }
    if(result.error)throw result.error;
    const data=result.data;
    if(!data?.team?.id||data.team.id!==teamId)throw new Error('Invalid team dashboard session');
@@ -220,7 +215,7 @@ async function boot(){try{
    nav.className='fpa-card';nav.style.cssText='padding:11px 14px';
    const back=document.createElement('a');
    back.textContent='← Back to Player Portal';
-   back.href='./player-portal.html?pin=1&team='+encodeURIComponent(teamId)+(qp.get('portal_link')?'&portal='+encodeURIComponent(qp.get('portal_link')):'');
+   back.href=previewPlayer?'./player-portal.html?team='+encodeURIComponent(teamId)+'&preview_player='+encodeURIComponent(previewPlayer)+'&tab=team':'./player-portal.html?pin=1&team='+encodeURIComponent(teamId)+(qp.get('portal_link')?'&portal='+encodeURIComponent(qp.get('portal_link')):'')+'&tab=team';
    back.style.cssText='font-weight:800;text-decoration:none;color:var(--blue)';
    nav.appendChild(back);document.getElementById('app').prepend(nav);
  }else{
@@ -245,7 +240,7 @@ async function boot(){try{
  const sessionIds=sessions.map(s=>s.id);if(sessionIds.length){const ar=await sb.from('training_attendance').select('session_id,player_id,status').in('session_id',sessionIds);if(!ar.error)attendance=ar.data||[]}
  }
  const comps=[...new Set(fixtures.map(f=>f.competition).filter(Boolean))].sort();$('competitionFilter').innerHTML='<option value="all">All competitions</option>'+comps.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
- $('competitionFilter').onchange=render;$('venueFilter').onchange=render;$('trainingWindow').onchange=()=>{render();if(selectedPlayerId){const fs=activeFixtures(),ids=new Set(fs.map(f=>f.id));renderPlayerDetail(lineups.filter(x=>ids.has(x.fixture_id)),subs.filter(x=>ids.has(x.fixture_id)),events.filter(x=>ids.has(x.fixture_id)))}};$('teamTab').onclick=()=>setView('team');$('playersTab').onclick=()=>setView('players');$('openAppearances').onclick=openAppearanceReport;$('closeAppearances').onclick=closeAppearanceReport;$('appearancesModal').onclick=e=>{if(e.target===$('appearancesModal'))closeAppearanceReport()};$('closePlayerModal').onclick=closePlayerModal;$('playerModal').onclick=e=>{if(e.target===$('playerModal'))closePlayerModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('appearancesModal').classList.contains('hidden'))closeAppearanceReport();if(!$('playerModal').classList.contains('hidden'))closePlayerModal()}});render();$('loading').classList.add('hidden');$('app').classList.remove('hidden');
+ $('competitionFilter').onchange=render;$('venueFilter').onchange=render;$('trainingWindow').onchange=()=>{render();if(selectedPlayerId){const fs=activeFixtures(),ids=new Set(fs.map(f=>f.id));renderPlayerDetail(lineups.filter(x=>ids.has(x.fixture_id)),subs.filter(x=>ids.has(x.fixture_id)),events.filter(x=>ids.has(x.fixture_id)))}};$('teamTab').onclick=()=>setView('team');$('playersTab').onclick=()=>setView('players');$('closePlayerModal').onclick=closePlayerModal;$('playerModal').onclick=e=>{if(e.target===$('playerModal'))closePlayerModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fullReport').open&&!$('playerModal').classList.contains('hidden'))closePlayerModal()});reportInit();render();$('loading').classList.add('hidden');$('app').classList.remove('hidden');
 }catch(e){$('loading').innerHTML='<b>Could not load dashboard.</b><br><span class="fpa-muted">'+esc(e.message)+'</span>'}}
 sb.auth.onAuthStateChange((e,s)=>{if(new URLSearchParams(location.search).get('portal_view')==='1')return;if(e==='SIGNED_OUT'||!s)location.replace('./login.html')});boot();
 </script>
