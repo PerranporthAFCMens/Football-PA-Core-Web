@@ -102,7 +102,13 @@ Deno.serve(async (req: Request) => {
     const list = fixtures || [];
     const todayFixtures = list.filter(f=>f.kick_off && londonDate(f.kick_off)===today);
     const live = list.filter(f=>String(f.status).toLowerCase()==="live").sort((a,b)=>new Date(b.updated_at||b.kick_off).getTime()-new Date(a.updated_at||a.kick_off).getTime())[0];
-    const completedToday = todayFixtures.filter(f=>String(f.status).toLowerCase()==="completed").sort((a,b)=>new Date(b.kick_off).getTime()-new Date(a.kick_off).getTime())[0];
+    // Retain the result through local midnight on the finish day or at least two hours after finish.
+    const completedToday = list.filter(f=>{
+      if(String(f.status).toLowerCase()!=="completed")return false;
+      const finished=new Date(f.updated_at||f.kick_off);
+      const age=now.getTime()-finished.getTime();
+      return Number.isFinite(age)&&age>=0&&(londonDate(finished)===today||age<2*60*60*1000);
+    }).sort((a,b)=>new Date(b.updated_at||b.kick_off).getTime()-new Date(a.updated_at||a.kick_off).getTime())[0];
     const scheduledToday = todayFixtures.filter(f=>String(f.status).toLowerCase()==="scheduled").sort((a,b)=>Math.abs(new Date(a.kick_off).getTime()-now.getTime())-Math.abs(new Date(b.kick_off).getTime()-now.getTime()))[0];
     const next = list.filter(f=>f.kick_off && new Date(f.kick_off).getTime()>=now.getTime() && String(f.status).toLowerCase()==="scheduled").sort((a,b)=>new Date(a.kick_off).getTime()-new Date(b.kick_off).getTime())[0];
     const fixture = live || completedToday || scheduledToday || next || null;
