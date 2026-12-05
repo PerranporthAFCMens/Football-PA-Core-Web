@@ -42,9 +42,11 @@ async function publicLineup(sb:any,fixture:any,state:any){
     sb.from("match_events").select("player_id").eq("fixture_id",fixture.id).eq("event_type","red").eq("team_side","us")
   ]);
   if(lr.error||sr.error||rr.error)return null;
-  const starters=lr.data||[];if(!starters.length)return null; // Never publish an unconfirmed draft.
+  const starters=lr.data||[];
+  const started=["live","completed"].includes(String(fixture.status).toLowerCase());
+  // Keep drafts private, but expose actual on-pitch players once a match is underway.
+  if(!starters.length&&(!started||!state?.current_xi||!Object.values(state.current_xi).some(Boolean)))return null;
   const sf=startingLayout(starters),formation=state?.formation||sf;
-  const started=String(fixture.status).toLowerCase()!=="scheduled";
   const currentMap=started&&state?.current_xi&&Object.keys(state.current_xi).length?state.current_xi:Object.fromEntries(starters.map((r:any)=>[r.position_code,r.player_id]));
   const ids=[...new Set([...starters.map((r:any)=>r.player_id),...Object.values(currentMap),...(sr.data||[]).map((r:any)=>r.player_id)].filter(x=>typeof x==="string"&&/^[0-9a-f-]{36}$/i.test(x)))];
   if(!ids.length)return null;
