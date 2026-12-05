@@ -58,6 +58,7 @@ iframe.pane{width:100%;border:0;display:block;min-height:480px;background:transp
     <button data-t="overview" class="active">Overview</button><button data-t="squad">Squad<span class="n" id="nSquad" style="display:none"></span></button><button data-t="match">Match</button><button data-t="votes">Votes<span class="n" id="nVotes" style="display:none"></span></button><button data-t="subs">Subs</button>
   </div>
   <div id="overview"></div>
+  <div id="liveShareBar" class="fpa-card hidden" style="padding:6px 9px;margin:0 0 5px;flex:0 0 auto"><div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><a id="openLiveScore" class="lnk" target="_blank" rel="noopener noreferrer">Live Score ↗</a><button id="shareLiveScore" class="lnk" type="button">Share link</button><button id="copyLiveScore" class="lnk" type="button">Copy link</button></div><div id="liveShareDetails" hidden><input id="liveShareUrl" readonly style="width:100%;font-size:12px;padding:8px;border:1px solid #64748b;border-radius:8px"><div id="liveShareStatus" role="status" class="muted2"></div></div></div>
   <section id="frameWrap" class="hidden"><iframe id="pane" class="pane" title="Match tab" allow="clipboard-write; clipboard-read"></iframe></section>
 </div>
 </main>
@@ -66,7 +67,12 @@ const sb=FootballPAClient;const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FID=new URLSearchParams(location.search).get('fixture')||'';
 const PAGES={squad:'availability.html',match:'match-centre.html',votes:'voting.html',subs:'subs.html'};
-let ctx,fx,tab='overview',timer=null;
+let ctx,fx,tab='overview',timer=null,liveShareUrl='';
+async function initLiveShare(){const r=await safe(sb.from('team_settings').select('live_slug,scoreboard_token').eq('team_id',ctx.team.id).maybeSingle());const v=r.data;if(!v?.live_slug&&!v?.scoreboard_token)return;const u=new URL(v.live_slug?'/live/'+encodeURIComponent(v.live_slug):'/live-score.html',location.origin);if(!v.live_slug)u.searchParams.set('token',v.scoreboard_token);liveShareUrl=u.toString();$('openLiveScore').href=liveShareUrl;$('liveShareUrl').value=liveShareUrl;$('liveShareBar').classList.remove('hidden')}
+function showLiveShare(){ $('liveShareDetails').hidden=false;return $('liveShareUrl') }
+async function copyLiveShare(){const i=showLiveShare();try{await navigator.clipboard.writeText(liveShareUrl);$('liveShareStatus').textContent='Link copied'}catch(e){i.focus();i.select();i.setSelectionRange(0,i.value.length);let copied=false;try{copied=document.execCommand('copy')}catch(_){}$('liveShareStatus').textContent=copied?'Link copied':'Press and hold the link to copy it'}}
+$('copyLiveScore').onclick=copyLiveShare;
+$('shareLiveScore').onclick=async()=>{showLiveShare();if(navigator.share){try{await navigator.share({title:(ctx.team.name||'Football PA')+' Live Score',url:liveShareUrl});return}catch(e){if(e?.name==='AbortError')return}}await copyLiveShare()};
 const DONE=['ft','full_time','completed','complete','finished'];
 const isDone=()=>DONE.includes(String(fx.status||'').toLowerCase());
 const away=()=>String(fx.venue||'').toLowerCase()==='away';
@@ -160,6 +166,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.data
   const r=await sb.from('fixtures').select('id,opponent,venue,competition,kick_off,status,home_score,away_score,ground_name,ground_address,ground_postcode').eq('id',FID).eq('team_id',ctx.team.id).maybeSingle();
   if(r.error||!r.data)throw new Error('Match not found for this team.');
   fx=r.data;
+  await initLiveShare();
   const club=ctx.team.name||'Us',opp=fx.opponent||'Opponent';
   $('title').textContent=opp+(away()?' (A)':' (H)');
   $('homeName').textContent=away()?opp:club;$('awayName').textContent=away()?club:opp;
