@@ -4,6 +4,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 ## Where we are (6 Oct 2026)
 
+- **In review (6 Dec)**: Reconciled the direct-to-main Live Score sharing/starting-lineup fixes back onto dev while preserving the Dynamos/all-team public lineup change. This supersedes conflicted PR #59. No database schema change.
+
 - **In review (6 Dec)**: Public Live Score lineup is no longer restricted to Perranporth. Any team can publish a saved/confirmed lineup, and an already-live match can fall back to the Match Centre `current_xi` if the formal starter rows are empty. This specifically fixes Dynamos Girls U10 live lineup visibility for the Redruth game. No scoring logic or database schema change.
 
 - **In review (14 Nov)**: V3.1 League Model visual dashboard added as `league-model.html` for Perranporth 1st Team. It is a dated, read-only model snapshot (strength chart, title probabilities, finishing bands, result-impact view and forecast trajectory). No database change. The page is now restricted to users with team-management access and appears as **League Model** in the Perranporth admin navigation only.

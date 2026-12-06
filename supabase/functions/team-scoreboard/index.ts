@@ -43,8 +43,8 @@ async function publicLineup(sb:any,fixture:any,state:any){
   ]);
   if(lr.error||sr.error||rr.error)return null;
   const starters=lr.data||[];
-  const started=String(fixture.status).toLowerCase()!=="scheduled";
-  const hasLiveXi=started&&state?.current_xi&&Object.keys(state.current_xi).length;
+  const started=["live","completed"].includes(String(fixture.status).toLowerCase());
+  const hasLiveXi=started&&state?.current_xi&&Object.values(state.current_xi).some(Boolean);
   if(!starters.length&&!hasLiveXi)return null;
   const sf=startingLayout(starters),formation=state?.formation||sf;
   const currentMap=hasLiveXi?state.current_xi:Object.fromEntries(starters.map((r:any)=>[r.position_code,r.player_id]));
