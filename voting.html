@@ -142,11 +142,17 @@ async function results(){
   const s=r.data||{},medals={1:'🥇',2:'🥈',3:'🥉'};
   const f=fixtures.find(x=>x.id===selected);
   $('ballots').textContent=(s.ballots||0)+' ballot'+((s.ballots||0)===1?'':'s')+' · '+(s.event_title||((f?.opponent||'')+' ('+((venueLabel(f?.venue)||'').charAt(0)||'')+')'));
+  const dotd=(s.dotd||[]).slice().sort((a,b)=>Number(b.votes||0)-Number(a.votes||0)||String(a.player||'').localeCompare(String(b.player||'')));
+  const maxVotes=Number(dotd[0]?.votes||0);
+  const leaders=maxVotes>0?dotd.filter(x=>Number(x.votes)===maxVotes):[];
+  const closed=String(s.event_status||f?.vote_status||'').toLowerCase()==='closed';
+  const leaderLabel=closed?(leaders.length>1?'Joint winners':'Winner'):(leaders.length>1?'Joint leaders':'Current leader');
+  const dotdSummary=leaders.length?'<div class="result-row" style="border:1px solid var(--line,#64748b);border-radius:12px;padding:12px;margin:8px 0"><span><small style="display:block;font-weight:700">'+leaderLabel+'</small><b>'+leaders.map(x=>esc(x.player)).join(' &amp; ')+'</b></span><span class="score">'+maxVotes+' vote'+(maxVotes===1?'':'s')+(leaders.length>1?' each':'')+'</span></div>':'';
   $('results').innerHTML=
     '<h3>Top 3</h3>'+
     (s.top3?.length?s.top3.map(x=>'<div class="result-row"><span>'+medals[x.rank]+' '+(x.joint?'Joint ':'')+x.rank+' — <b>'+esc(x.player)+'</b></span><span class="score">'+esc(x.score)+' <span class="breakdown">('+esc(x.three)+'×3, '+esc(x.two)+'×2, '+esc(x.one)+'×1)</span></span></div>').join(''):'<div class="fpa-muted">No votes yet.</div>')+
-    '<h3>Dick of the Day</h3>'+
-    (s.dotd?.length?s.dotd.map(x=>'<div class="dotd"><b>'+esc(x.player)+' — '+esc(x.votes)+'</b>'+(x.reasons||[]).map(reason=>'<div class="reason">'+esc(reason)+'</div>').join('')+'</div>').join(''):'<div class="fpa-muted">No votes yet.</div>')+
+    '<h3>Dick of the Day</h3>'+dotdSummary+
+    (dotd.length?dotd.map(x=>'<div class="dotd"><b>'+esc(x.player)+' — '+esc(x.votes)+'</b>'+(x.reasons||[]).map(reason=>'<div class="reason">'+esc(reason)+'</div>').join('')+'</div>').join(''):'<div class="fpa-muted">No votes yet.</div>')+
     '<h3>Who\'s voted</h3><div class="voter-list">'+(s.voters?.length?s.voters.map(x=>'<span class="pill">'+esc(x)+'</span>').join(''):'<span class="fpa-muted">None yet</span>')+'</div>'+
     '<h3>Still to vote</h3><div class="voter-list">'+(s.still_to_vote?.length?s.still_to_vote.map(x=>'<span class="pill">'+esc(x)+'</span>').join(''):'<span class="fpa-muted">Everyone has voted</span>')+'</div>';
 }
