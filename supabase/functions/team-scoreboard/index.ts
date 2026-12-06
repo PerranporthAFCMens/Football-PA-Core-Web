@@ -42,10 +42,12 @@ async function publicLineup(sb:any,fixture:any,state:any){
     sb.from("match_events").select("player_id").eq("fixture_id",fixture.id).eq("event_type","red").eq("team_side","us")
   ]);
   if(lr.error||sr.error||rr.error)return null;
-  const starters=lr.data||[];if(!starters.length)return null; // Never publish an unconfirmed draft.
-  const sf=startingLayout(starters),formation=state?.formation||sf;
+  const starters=lr.data||[];
   const started=String(fixture.status).toLowerCase()!=="scheduled";
-  const currentMap=started&&state?.current_xi&&Object.keys(state.current_xi).length?state.current_xi:Object.fromEntries(starters.map((r:any)=>[r.position_code,r.player_id]));
+  const hasLiveXi=started&&state?.current_xi&&Object.keys(state.current_xi).length;
+  if(!starters.length&&!hasLiveXi)return null;
+  const sf=startingLayout(starters),formation=state?.formation||sf;
+  const currentMap=hasLiveXi?state.current_xi:Object.fromEntries(starters.map((r:any)=>[r.position_code,r.player_id]));
   const ids=[...new Set([...starters.map((r:any)=>r.player_id),...Object.values(currentMap),...(sr.data||[]).map((r:any)=>r.player_id)].filter(x=>typeof x==="string"&&/^[0-9a-f-]{36}$/i.test(x)))];
   if(!ids.length)return null;
   const pr=await sb.from("players").select("id,display_name,shirt_number").in("id",ids);if(pr.error)return null;
@@ -149,7 +151,7 @@ Deno.serve(async (req: Request) => {
     const awayName=ourHome?fixture.opponent:(club.short_name||team.name);
     const currentHome=state?.home_score ?? fixture.home_score ?? 0;
     const currentAway=state?.away_score ?? fixture.away_score ?? 0;
-    const lineup=team.id==='d5bcdf95-40a2-4596-b044-e9c8bcabecbc'?await publicLineup(sb,fixture,state).catch(()=>null):null;
+    const lineup=await publicLineup(sb,fixture,state).catch(()=>null);
     const liveState=state?{phase:state.phase,elapsed_seconds:state.elapsed_seconds,running:state.running,home_score:state.home_score,away_score:state.away_score,updated_at:state.updated_at,match_started_at:state.match_started_at,running_started_at:state.running_started_at}:null;
     if(liveState?.running&&liveState?.running_started_at){
       const delta=Math.max(0,Math.floor((now.getTime()-new Date(liveState.running_started_at).getTime())/1000));
