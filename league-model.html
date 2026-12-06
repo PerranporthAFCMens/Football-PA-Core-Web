@@ -87,7 +87,7 @@ body{background:#eef3f8}
     <div class="model-eyebrow">Football PA · V3.1</div>
     <div class="model-title">Division 1 West model</div>
     <div class="model-sub">Opponent-adjusted strength and season forecast. This is a model of underlying performance, not a copy of the league table.</div>
-    <div class="model-verdict"><div><small>Current model verdict</small><strong id="heroVerdict">Loading model…</strong></div><div id="heroRank" class="model-verdict-rank">—<span>central finish</span></div></div><div class="model-badges"><span class="model-badge">Snapshot: 14 Nov 2026</span><span class="model-badge">100 = league average</span><span class="model-badge">League matches only</span></div>
+    <div class="model-verdict"><div><small>Current model verdict</small><strong id="heroVerdict">Loading model…</strong></div><div id="heroRank" class="model-verdict-rank">—<span>central finish</span></div></div><div class="model-badges"><span class="model-badge">Snapshot: 28 Nov 2026</span><span class="model-badge">100 = league average</span><span class="model-badge">League matches only</span></div>
   </section>
 
   <section class="kpi-grid">
@@ -136,7 +136,7 @@ body{background:#eef3f8}
   </section>
 
   <section class="fpa-card panel">
-    <div class="panel-head"><div><h2>Why V3.1 behaves this way</h2><p style="text-align:left;margin-top:4px">Learned from three completed St Piran seasons</p></div></div>
+    <div class="panel-head"><div><h2>Why V3.1 behaves this way</h2><p style="text-align:left;margin-top:4px">League-only snapshot through 28 Nov; cup and county-cup matches excluded</p></div></div>
     <div class="model-note"><b>Locked model rules:</b> opponent strength is recursive; home/away has a modest effect; goal margin is capped; early ratings shrink towards 100; Cup/CC matches are excluded; P-P and A-A are ignored; walkovers may affect league points but not playing strength; close ratings are shown as clusters and finishing bands rather than fake precision.</div>
   </section>
 </div>
@@ -146,30 +146,30 @@ const sb=FootballPAClient;
 const PERRANPORTH_TEAM_ID='d5bcdf95-40a2-4596-b044-e9c8bcabecbc';
 const MODEL_BY_TEAM_ID={
   [PERRANPORTH_TEAM_ID]:{
-    snapshot:'14 Nov 2026',
-    strength:102.98,rank:3,central:3,band:[2,4],status:'CONTENDER',titleChance:9.8,
+    snapshot:'28 Nov 2026',
+    strength:102.20,rank:3,central:3,band:[2,4],status:'CONTENDER',titleChance:4.0,
     ratings:[
-      ['Holman Sports',103.68],['Mawnan',103.53],['Perranporth',102.98],['Culdrose',101.16],
-      ['Porthleven 2nd',100.79],['Goonhavern',100.65],['Illogan RBL 2nd',100.34],
-      ['Newlyn',99.58],['Probus',99.23],['Lizard Argyle',99.06],['Wendron 3rd',98.84],
-      ['Frogpool & Cusgarne',98.58],['West Cornwall',98.22],['St Buryan',97.12],['Falmouth United',96.31]
+      ['Mawnan',103.47],['Holman Sports',102.70],['Perranporth',102.20],['Goonhavern',101.04],
+      ['Porthleven 2nd',100.59],['Culdrose',100.51],['Newlyn',99.96],['Illogan RBL 2nd',99.88],
+      ['Lizard Argyle',99.84],['West Cornwall',99.55],['Probus',99.19],['Frogpool & Cusgarne',98.66],
+      ['St Buryan',97.87],['Wendron 3rd',97.86],['Falmouth United',96.67]
     ],
     cluster:[
-      ['Holman Sports',59.9,'Current title probability from 50,000 remaining-season simulations.'],
-      ['Mawnan',29.6,'Small sample, but three completed league wins and 16–0 goals keep the underlying rating very high.'],
-      ['Perranporth',9.8,'Third on current underlying strength; banked dropped points reduce the title probability more than the strength gap suggests.']
+      ['Mawnan',75.4,'Six wins and one draw from seven league matches, with a +30 goal difference, make Mawnan the current model favourite despite the smaller sample.'],
+      ['Holman Sports',20.4,'More banked points and a strong underlying rating keep Holman firmly in the title race, but the Lizard defeat and Frogpool draw have reduced their edge.'],
+      ['Perranporth',4.0,'Third on current underlying strength. Two draws and the Illogan league defeat leave less margin for error, while games in hand preserve upside.']
     ],
     bands:[
-      ['Holman Sports',1,1,3],['Mawnan',2,1,3],['Perranporth',3,2,4],['Culdrose',5,3,8],
-      ['Porthleven 2nd',5,4,8],['Goonhavern',6,4,9],['Illogan RBL 2nd',6,4,9],
-      ['Newlyn',9,6,12],['Lizard Argyle',10,6,12],['Probus',10,7,12],['Wendron 3rd',10,7,13],
-      ['Frogpool & Cusgarne',12,9,14],['West Cornwall',12,9,14],['St Buryan',14,12,15],['Falmouth United',15,14,15]
+      ['Mawnan',1,1,2],['Holman Sports',2,1,3],['Perranporth',3,2,4],['Goonhavern',4,3,7],
+      ['Porthleven 2nd',5,4,7],['Culdrose',6,4,9],['Illogan RBL 2nd',7,5,10],['Newlyn',8,6,11],
+      ['Lizard Argyle',9,6,11],['West Cornwall',10,7,12],['Probus',11,8,12],['Frogpool & Cusgarne',12,10,13],
+      ['St Buryan',13,12,14],['Wendron 3rd',14,12,14],['Falmouth United',15,14,15]
     ],
     impacts:[
-      ['3–0 at Wendron',9.59],['6–0 at Falmouth',8.71],['3–2 at Culdrose',7.41],['3–0 v West Cornwall',7.38],
-      ['7–1 v St Buryan',6.99],['1–1 at Porthleven',1.28],['1–1 v Porthleven',-0.72],['1–2 at Illogan',-4.88]
+      ['7–1 v St Buryan',6.7],['6–0 at Falmouth',6.2],['3–2 at Culdrose',5.5],['3–0 v West Cornwall',5.2],
+      ['3–0 at Wendron',5.0],['1–1 at Porthleven',-4.4],['1–1 v Porthleven',-4.4],['1–2 at Illogan',-9.6]
     ],
-    trajectory:null // Rebuilt from results in league-trajectory.js; do not store fabricated ranks.
+    trajectory:null
   }
 };
 const ordinal=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
@@ -233,7 +233,7 @@ function renderTrajectory(model){
   $('centralFinish').textContent=ordinal(model.central);
   $('finishBand').textContent='realistic band: '+ordinal(model.band[0])+'–'+ordinal(model.band[1]);
   $('statusLabel').textContent=model.status;
-  $('heroVerdict').textContent='Perranporth rank 3rd on underlying strength and project 3rd centrally. Current simulated title chance: '+model.titleChance.toFixed(1)+'%.';
+  $('heroVerdict').textContent='Perranporth rank '+ordinal(model.rank)+' on underlying strength and project '+ordinal(model.central)+' centrally. Current simulated title chance: '+model.titleChance.toFixed(1)+'%.';
   $('heroRank').innerHTML=ordinal(model.central)+'<span>central finish</span>';
   $('strengthList').innerHTML=model.ratings.map(([name,v])=>'<div class="strength-row '+(name==='Perranporth'?'us':'')+'"><div class="strength-name">'+esc(name)+'</div><div class="strength-track"><div class="strength-fill" style="width:'+strengthWidth(v)+'%"></div></div><div class="strength-value">'+v.toFixed(1)+'</div></div>').join('');
   $('cluster').innerHTML=model.cluster.map(([name,v,copy],i)=>'<div class="cluster-card '+(i<3?'top':'')+'"><div class="cluster-rank">Model #'+(i+1)+'</div><div class="cluster-line"><strong>'+esc(name)+'</strong><span class="cluster-score">'+v.toFixed(1)+'</span></div><p>'+esc(copy)+'</p></div>').join('');

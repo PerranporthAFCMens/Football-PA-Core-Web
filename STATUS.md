@@ -1,4 +1,4 @@
-# Football PA Core: STATUS
+- **In review (5 Dec)**: League Model refreshed with verified Division 1 West results through 28 Nov 2026. Corrected four cup matches that had been mistakenly included in the league trajectory (Perranporth–Illogan 5 Sep, Mawnan–Porthleven 12 Sep, Goonhavern–Frogpool 26 Sep, Probus–St Buryan 17 Oct). Recalculated neutral strength ratings and a reproducible 50,000-run remaining-season simulation. Current top three: Mawnan 75.4% title chance, Holman 20.4%, Perranporth 4.0%; Perranporth central finish 3rd, 2nd–4th band. No database change; Perranporth 1st Team admin only.\n# Football PA Core: STATUS
 
 Read this file and AI_WORKING_RULES.md at the start of every session. Anything not written here counts as forgotten.
 
