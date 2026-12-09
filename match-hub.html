@@ -68,7 +68,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const FID=new URLSearchParams(location.search).get('fixture')||'';
 const PAGES={squad:'availability.html',match:'match-centre.html',votes:'voting.html',subs:'subs.html'};
 let ctx,fx,tab='overview',timer=null,liveShareUrl='';
-async function initLiveShare(){const r=await safe(sb.from('team_settings').select('live_slug,scoreboard_token').eq('team_id',ctx.team.id).maybeSingle());const v=r.data;if(!v?.live_slug&&!v?.scoreboard_token)return;const u=new URL(v.live_slug?'/live/'+encodeURIComponent(v.live_slug):'/live-score.html',location.origin);if(!v.live_slug)u.searchParams.set('token',v.scoreboard_token);liveShareUrl=u.toString();$('openLiveScore').href=liveShareUrl;$('liveShareUrl').value=liveShareUrl;$('liveShareBar').classList.remove('hidden')}
+async function initLiveShare(){const r=await safe(sb.from('team_settings').select('live_slug,scoreboard_token').eq('team_id',ctx.team.id).maybeSingle());const v=r.data;if(!v?.live_slug&&!v?.scoreboard_token)return;const u=new URL(v.live_slug?'/live/'+encodeURIComponent(v.live_slug):'/live-score.html',location.origin);if(!v.live_slug)u.searchParams.set('token',v.scoreboard_token);liveShareUrl=u.toString();$('openLiveScore').href=liveShareUrl;$('liveShareUrl').value=liveShareUrl;$('liveShareBar').classList.toggle('hidden',tab!=='overview')}
 function showLiveShare(){ $('liveShareDetails').hidden=false;return $('liveShareUrl') }
 async function copyLiveShare(){const i=showLiveShare();try{await navigator.clipboard.writeText(liveShareUrl);$('liveShareStatus').textContent='Link copied'}catch(e){i.focus();i.select();i.setSelectionRange(0,i.value.length);let copied=false;try{copied=document.execCommand('copy')}catch(_){}$('liveShareStatus').textContent=copied?'Link copied':'Press and hold the link to copy it'}}
 $('copyLiveScore').onclick=copyLiveShare;
@@ -83,6 +83,7 @@ function paneUrl(t){return './'+PAGES[t]+'?fixture='+encodeURIComponent(FID)+'&t
 function autosize(){const f=$('pane');clearInterval(timer);timer=setInterval(()=>{try{const d=f.contentDocument;if(!d||!d.body)return;if(tab==='match'&&window.matchMedia('(max-width:760px)').matches)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(Math.abs(h-f.offsetHeight)>4)f.style.height=h+'px'}catch(e){}},400)}
 function setTab(t){
   tab=t;document.body.classList.toggle('fpa-match-focus',t==='match');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  $('liveShareBar').classList.toggle('hidden',t!=='overview'||!liveShareUrl);
   $('overview').classList.toggle('hidden',t!=='overview');$('frameWrap').classList.toggle('hidden',t==='overview');
   try{history.replaceState(null,'',location.pathname+'?fixture='+encodeURIComponent(FID)+'&team='+encodeURIComponent(ctx.team.id)+'&tab='+t)}catch(e){}
   if(t==='overview'){clearInterval(timer);renderOverview();return}

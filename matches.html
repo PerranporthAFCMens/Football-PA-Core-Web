@@ -71,16 +71,14 @@ function group(title,list){return list.length?'<h2 class="gh">'+title+' <span>'+
 function render(){
   const rows=fixtures.filter(f=>filter==='all'?true:filter==='res'?isDone(f):!isDone(f));
   const asc=(a,b)=>new Date(a.kick_off)-new Date(b.kick_off),desc=(a,b)=>asc(b,a);
-  const need=[],up=[],dn=[];
-  rows.forEach(f=>{if(tagsFor(f).need)need.push(f);else if(isDone(f))dn.push(f);else up.push(f)});
-  const html=group('Needs you',need.sort(asc))+group('Upcoming',up.sort(asc))+group('Done',dn.sort(desc));
+  const html=filter==='up'?group('Upcoming',rows.sort(asc)):group(filter==='res'?'Results':'All matches',rows.sort(desc));
   $('list').innerHTML=html||'<div class="fpa-card" style="padding:18px">No matches here yet.</div>';
 }
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
 (async()=>{try{
   ctx=await FootballPAContext.resolve();FootballPANav.mount({teamId:ctx.team.id});
   $('teamLabel').textContent=ctx.club.name+' · '+ctx.team.name;
-  let q=sb.from('fixtures').select('id,opponent,venue,competition,kick_off,status,home_score,away_score').eq('team_id',ctx.team.id).order('kick_off');
+  let q=sb.from('fixtures').select('id,opponent,venue,competition,kick_off,status,home_score,away_score').eq('team_id',ctx.team.id).order('kick_off',{ascending:false});
   if(ctx.season?.id)q=q.eq('season_id',ctx.season.id);
   const r=await q;if(r.error)throw r.error;fixtures=r.data||[];
   if(fixtures.length){const a=await sb.from('fixture_availability_responses').select('fixture_id,available').in('fixture_id',fixtures.map(f=>f.id));
