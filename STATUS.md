@@ -4,6 +4,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 ## Where we are (6 Oct 2026)
 
+- **In review (6 Dec)**: Restore the production commit history on a branch from dev while keeping the reviewed #60 code exactly as-is. This unblocks the fast-forward gate once the owner merges using a merge commit and verifies the exact dev tip. No live change or Supabase deployment. Release includes prior work for Perranporth 1st Team and Dynamos Girls U10.
+
 - **In review (6 Dec)**: Reconciled the direct-to-main Live Score sharing/starting-lineup fixes back onto dev while preserving the Dynamos/all-team public lineup change. This supersedes conflicted PR #59. No database schema change.
 
 - **In review (6 Dec)**: Public Live Score lineup is no longer restricted to Perranporth. Any team can publish a saved/confirmed lineup, and an already-live match can fall back to the Match Centre `current_xi` if the formal starter rows are empty. This specifically fixes Dynamos Girls U10 live lineup visibility for the Redruth game. No scoring logic or database schema change.
