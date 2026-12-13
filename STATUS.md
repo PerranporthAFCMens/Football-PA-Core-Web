@@ -88,3 +88,5 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 1. Run a dummy match on the dev preview with the current dev version.
 2. Actions → "Manual production release" → Run workflow → paste the dev SHA → tick the rehearsal box.
 3. If the live site misbehaves: Vercel → football-pa-core-web → Deployments → previous production deployment → Instant Rollback.
+
+- **In review (13 Dec 2026):** Nine-a-side Match Centre formation fix (CC-008/009). Add 3-4-1, 2-4-2 and 4-3-1, retain existing presets, use compact 9-a-side pitch sizing and clarify that confirmed lineups must be unlocked before editing. Commit 23c70542. Static check: six presets each contain nine unique slots; 5/7/11 presets unchanged. Full smoke and owner dummy-match E2E pending. No live data or production changes.
