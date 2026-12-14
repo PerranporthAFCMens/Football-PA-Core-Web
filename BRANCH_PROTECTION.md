@@ -67,4 +67,4 @@ Both should show `"enabled": true` with the above settings.
 
 - `AI_WORKING_RULES.md` - Development workflow rules (one branch per task, PR reviews, etc.)
 - `STATUS.md` - Project status and release procedures
-- `.github/workflows/manual-release.yml` - Manual production release workflow
+- `.github/workflows/production-release.yml` - Manual production release workflow (the only way dev reaches main)

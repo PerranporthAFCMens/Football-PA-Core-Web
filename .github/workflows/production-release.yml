@@ -134,9 +134,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TAG="prod-$(TZ=Europe/London date +%F)"
+          # Date and time (UK), so more than one release a day each gets its own rollback point.
+          TAG="prod-$(TZ=Europe/London date +%F-%H%M)"
           if git rev-parse "$TAG" >/dev/null 2>&1; then
-            echo "Release refused: rollback tag $TAG already exists (one release per day)."
+            echo "Release refused: rollback tag $TAG already exists (a release ran this same minute). Wait a minute and run it again."
             exit 1
           fi
           git config user.name "github-actions[bot]"
