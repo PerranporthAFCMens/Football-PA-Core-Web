@@ -13,6 +13,10 @@
 .hubhead *{color:#fff!important}
 .hubhead #back.back,.hubhead #back.back:visited{color:#fff!important}
 .hubhead .back{font-weight:800;font-size:13px;text-decoration:none;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;padding:0!important;width:auto!important;display:inline-block;opacity:.9}
+.hubhead .hubtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hubhead select.gamepick{min-width:0;max-width:100%;flex:0 1 340px;font:inherit;font-size:13px;font-weight:700;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.12)!important;cursor:pointer}
+.hubhead select.gamepick option{color:#102033!important;background:#fff!important}
+.hubhead select.gamepick.hidden{display:none}
 .hubhead h1{margin:0!important;font-size:18px!important;line-height:1.2!important;font-weight:800}
 .scoreRow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
 .scoreRow .tm{font-weight:800;font-size:15px;overflow-wrap:anywhere}
@@ -49,7 +53,7 @@ iframe.pane{width:100%;border:0;display:block;min-height:480px;background:transp
 <div id="loading" class="fpa-card" style="padding:26px;text-align:center">Loading match…</div>
 <div id="app" class="hidden">
   <section class="fpa-card hubhead">
-    <a class="back" id="back" href="./matches.html">‹ All matches</a>
+    <div class="hubtop"><a class="back" id="back" href="./matches.html">‹ All matches</a><select id="gamePick" class="gamepick hidden" aria-label="Change game"></select></div>
     <h1 id="title" style="display:none"></h1>
     <div class="scoreRow"><div class="tm" id="homeName"></div><div class="sc" id="score"></div><div class="tm" id="awayName"></div></div>
     <div class="meta" id="meta"></div>
@@ -159,6 +163,16 @@ async function renderOverview(){
   $('overview').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+// Change game: lists this team's games and opens the chosen one on the same tab.
+async function initGamePick(){
+  const r=await safe(sb.from('fixtures').select('id,opponent,venue,kick_off,status,home_score,away_score').eq('team_id',ctx.team.id).order('kick_off'));
+  const list=r.data||[];if(list.length<2)return;
+  const label=f=>{const d=f.kick_off?new Date(f.kick_off):null,when=d?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'No date',ha=String(f.venue||'').toLowerCase()==='away'?' (A)':' (H)',done=DONE.includes(String(f.status||'').toLowerCase())&&f.home_score!=null&&f.away_score!=null;return when+' · '+(f.opponent||'Opponent')+ha+(done?' · '+f.home_score+'–'+f.away_score:'')};
+  const sel=$('gamePick');
+  sel.innerHTML=list.map(f=>'<option value="'+esc(f.id)+'"'+(f.id===FID?' selected':'')+'>'+esc(label(f))+'</option>').join('');
+  sel.classList.remove('hidden');
+  sel.onchange=()=>{if(!sel.value||sel.value===FID)return;const q=new URLSearchParams(location.search);q.set('fixture',sel.value);q.set('team',ctx.team.id);location.href=location.pathname+'?'+q.toString()};
+}
 (async()=>{try{
   ctx=await FootballPAContext.resolve();FootballPANav.mount({teamId:ctx.team.id});
   $('back').href='./matches.html?team='+encodeURIComponent(ctx.team.id);
@@ -167,6 +181,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.data
   if(r.error||!r.data)throw new Error('Match not found for this team.');
   fx=r.data;
   await initLiveShare();
+  initGamePick();
   const club=ctx.team.name||'Us',opp=fx.opponent||'Opponent';
   $('title').textContent=opp+(away()?' (A)':' (H)');
   $('homeName').textContent=away()?opp:club;$('awayName').textContent=away()?club:opp;
