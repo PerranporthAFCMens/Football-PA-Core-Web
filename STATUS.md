@@ -8,6 +8,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 - **In review (14 Dec)**: Match page (match-hub) has a "change game" dropdown next to "All matches": it lists the team's games (date, opponent, H/A, score once played) and opens the chosen one on the same tab. Page change only, no database change. All teams.
 
+- **In review (14 Dec)**: On a phone, the Match tab no longer shows the Live Score / Share link / Copy link bar, so the pitch and buttons get the room (Adam, after testing on his phone). The bar still shows on the other tabs (Overview, Squad, Votes, Subs). Page change only. All teams.
+
 - **In review (6 Dec)**: Restore the production commit history on a branch from dev while keeping the reviewed #60 code exactly as-is. This unblocks the fast-forward gate once the owner merges using a merge commit and verifies the exact dev tip. No live change or Supabase deployment. Release includes prior work for Perranporth 1st Team and Dynamos Girls U10.
 
 - **In review (14 Dec)**: Match Centre keeps unsaved goals, cards and subs on the phone as well as on screen, and sends them when Match Centre is opened again, so they survive the phone closing the page with no signal. Deleting a goal or sub that never saved now removes it for good (before, the automatic retry could bring it back). New test `scripts/save-guard-test.mjs` runs with the smoke checks. Needs the owner's dummy match on dev, including one goal with the phone in flight mode, then close and reopen. No database change. All teams using Match Centre.
