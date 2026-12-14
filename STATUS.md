@@ -6,6 +6,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 - **In review (14 Dec)**: Live Score now knows the three 9-a-side formations added to Match Centre in #63 (3-4-1, 2-4-2, 4-3-1), so it can place players on the public pitch for them. New smoke check fails if the two formation lists ever differ. Edge function `team-scoreboard` must be redeployed to take effect (owner approval). No database change. Teams playing 9-a-side.
 
+- **In review (14 Dec)**: Match page (match-hub) has a "change game" dropdown next to "All matches": it lists the team's games (date, opponent, H/A, score once played) and opens the chosen one on the same tab. Page change only, no database change. All teams.
+
 - **In review (6 Dec)**: Restore the production commit history on a branch from dev while keeping the reviewed #60 code exactly as-is. This unblocks the fast-forward gate once the owner merges using a merge commit and verifies the exact dev tip. No live change or Supabase deployment. Release includes prior work for Perranporth 1st Team and Dynamos Girls U10.
 
 - **In review (14 Dec)**: Match Centre keeps unsaved goals, cards and subs on the phone as well as on screen, and sends them when Match Centre is opened again, so they survive the phone closing the page with no signal. Deleting a goal or sub that never saved now removes it for good (before, the automatic retry could bring it back). New test `scripts/save-guard-test.mjs` runs with the smoke checks. Needs the owner's dummy match on dev, including one goal with the phone in flight mode, then close and reopen. No database change. All teams using Match Centre.
