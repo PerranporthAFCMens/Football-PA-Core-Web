@@ -6,6 +6,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 - **In review (6 Dec)**: Restore the production commit history on a branch from dev while keeping the reviewed #60 code exactly as-is. This unblocks the fast-forward gate once the owner merges using a merge commit and verifies the exact dev tip. No live change or Supabase deployment. Release includes prior work for Perranporth 1st Team and Dynamos Girls U10.
 
+- **In review (14 Dec)**: Match Centre keeps unsaved goals, cards and subs on the phone as well as on screen, and sends them when Match Centre is opened again, so they survive the phone closing the page with no signal. Deleting a goal or sub that never saved now removes it for good (before, the automatic retry could bring it back). New test `scripts/save-guard-test.mjs` runs with the smoke checks. Needs the owner's dummy match on dev, including one goal with the phone in flight mode, then close and reopen. No database change. All teams using Match Centre.
+
 - **In review (6 Dec)**: Reconciled the direct-to-main Live Score sharing/starting-lineup fixes back onto dev while preserving the Dynamos/all-team public lineup change. This supersedes conflicted PR #59. No database schema change.
 
 - **In review (6 Dec)**: Public Live Score lineup is no longer restricted to Perranporth. Any team can publish a saved/confirmed lineup, and an already-live match can fall back to the Match Centre `current_xi` if the formal starter rows are empty. This specifically fixes Dynamos Girls U10 live lineup visibility for the Redruth game. No scoring logic or database schema change.
