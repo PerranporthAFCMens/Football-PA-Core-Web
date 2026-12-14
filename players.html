@@ -66,7 +66,7 @@
       <label id="reserveWrap" style="display:flex;gap:8px;align-items:center;font-weight:700"><input id="reserveChk" type="checkbox"> Reserve player (only sees games I invite them to)</label>
       <button id="savePlayer" class="btn primary">Add to squad</button>
     </div>
-    <div id="loginBox" class="hidden" style="background:#eef3f8;border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:8px"><div id="loginBoxTitle" style="font-weight:800"></div><input id="loginDob" type="date"><div style="display:flex;gap:8px"><button id="loginSave" class="btn primary">Give login</button><button id="loginCancel" class="btn">Cancel</button></div></div>
+    <div id="loginBox" class="hidden" style="background:var(--fpa-surface-soft,#eef3f8);border:1px solid var(--fpa-line,#d9e3ec);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:8px"><div id="loginBoxTitle" style="font-weight:800"></div><input id="loginDob" type="date"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="loginSave" class="btn primary">Give login</button><button id="loginTempPin" class="btn">Give a temporary PIN instead</button><button id="loginCancel" class="btn">Cancel</button></div><div id="tempPinResult" class="hidden" style="display:grid;gap:6px"><div>Temporary PIN for <b id="tempPinName"></b>:</div><div id="tempPinValue" style="font-size:30px;font-weight:900;letter-spacing:6px"></div><div class="muted">Tell them to open the Player Portal, pick their name and log in with this PIN. They will then be asked to choose their own. Any other phones they were logged in on are signed out.</div><div style="display:flex;gap:8px"><button id="tempPinCopy" class="btn">Copy message</button><button id="tempPinDone" class="btn primary">Done</button></div></div></div>
     <div id="roster" class="roster"></div>
   </section>
 
@@ -215,12 +215,22 @@ $('roster').onclick=async e=>{
     return;
   }
   const lbtn=e.target.closest('[data-login]');
-  if(lbtn){const p=players.find(x=>x.id===lbtn.dataset.login);if(!p)return;loginFor=p.id;$('loginBoxTitle').textContent=(loginMap.has(p.id)?'Reset login for ':'Give login to ')+p.display_name+'. Enter their date of birth.';$('loginDob').value='';$('loginBox').classList.remove('hidden');$('loginDob').focus();return}
+  if(lbtn){const p=players.find(x=>x.id===lbtn.dataset.login);if(!p)return;loginFor=p.id;$('loginBoxTitle').textContent=(loginMap.has(p.id)?'Reset login for ':'Give login to ')+p.display_name+'. Enter their date of birth so they can choose their own PIN, or give them a temporary PIN.';$('loginDob').value='';$('tempPinResult').classList.add('hidden');$('loginBox').classList.remove('hidden');$('loginDob').focus();return}
   const gbtn=e.target.closest('[data-guest]');
   if(gbtn){const p=players.find(x=>x.id===gbtn.dataset.guest),on=gbtn.dataset.on==='true';if(!p)return;if(on&&!confirm('Mark '+p.display_name+' as a reserve player? They keep their login but only see games you invite them to, and they are left out of availability for other games.'))return;gbtn.disabled=true;const r=await sb.rpc('set_player_guest',{p_team_id:ctx.team.id,p_player_id:p.id,p_guest:on});if(r.error){showStatus(r.error.message,'bad');gbtn.disabled=false;return}if(on)guestIds.add(p.id);else guestIds.delete(p.id);showStatus(on?p.display_name+' is now a reserve player. Invite them to games from the Availability page.':p.display_name+' is a full player again and sees everything.','ok');renderRoster();return}
   if(remove){const p=players.find(x=>x.id===remove.dataset.remove);if(!p||!confirm('Remove '+p.display_name+' from this squad and revoke their Player Portal access? Their historical stats will be kept.'))return;remove.disabled=true;const portal=await sb.rpc('set_player_portal_access',{p_team_id:ctx.team.id,p_player_id:p.id,p_active:false});if(portal.error){showStatus('Could not revoke Player Portal access: '+portal.error.message,'bad');remove.disabled=false;return}let q=sb.from('team_players').update({active:false,updated_at:new Date().toISOString()}).eq('team_id',ctx.team.id).eq('player_id',p.id);if(ctx.season?.id)q=q.eq('season_id',ctx.season.id);const {error}=await q;if(error){await sb.rpc('set_player_portal_access',{p_team_id:ctx.team.id,p_player_id:p.id,p_active:true});showStatus(error.message,'bad');remove.disabled=false;return}players=players.filter(x=>x.id!==p.id);showStatus(p.display_name+' removed from this squad and Player Portal access revoked.','ok');renderRoster();renderTraining()}
 };
 $('loginCancel').onclick=()=>{loginFor=null;$('loginBox').classList.add('hidden')};
+$('loginTempPin').onclick=async()=>{
+  const p=players.find(x=>x.id===loginFor);if(!p)return;
+  const b=$('loginTempPin');b.disabled=true;
+  const r=await sb.rpc('give_player_temporary_pin',{p_team_id:ctx.team.id,p_player_id:p.id});b.disabled=false;
+  if(r.error||!r.data?.pin){showStatus('Could not give a temporary PIN: '+(r.error?.message||'no PIN came back'),'bad');return}
+  loginMap.set(p.id,false);renderRoster();
+  $('tempPinName').textContent=p.display_name;$('tempPinValue').textContent=r.data.pin;$('tempPinResult').classList.remove('hidden');
+  $('tempPinCopy').onclick=async()=>{const msg='Your temporary Player Portal PIN is '+r.data.pin+'. Log in with it, then choose your own PIN.';try{await navigator.clipboard.writeText(msg);showStatus('Message copied.','ok')}catch(e){showStatus(msg,'ok')}};
+};
+$('tempPinDone').onclick=()=>{loginFor=null;$('tempPinValue').textContent='';$('tempPinResult').classList.add('hidden');$('loginBox').classList.add('hidden')};
 $('loginSave').onclick=async()=>{
   const dob=$('loginDob').value,p=players.find(x=>x.id===loginFor);if(!p||!dob){showStatus('Enter their date of birth.','bad');return}
   const b=$('loginSave');b.disabled=true;
