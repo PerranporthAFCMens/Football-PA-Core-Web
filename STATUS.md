@@ -4,6 +4,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 ## Where we are (6 Oct 2026)
 
+- **In review (14 Dec)**: League Model refreshed through 12 Dec 2026 using verified Division 1 West results only. Added the three 5 Dec league games and six 12 Dec league games; explicitly excluded 5 Dec cup ties (West Cornwall–Frogpool and Culdrose–Probus) and Mawnan's 12 Dec Intermediate Cup tie. Re-ran the neutral 50,000-season simulation from the cleaned league result set. Current top three title chances: Mawnan 61.4%, Holman 26.2%, Perranporth 11.9%; Perranporth central finish 3rd, 1st–4th band. No database change; Perranporth 1st Team admin only.
+
 - **In review (14 Dec)**: Live Score now knows the three 9-a-side formations added to Match Centre in #63 (3-4-1, 2-4-2, 4-3-1), so it can place players on the public pitch for them. New smoke check fails if the two formation lists ever differ. Edge function `team-scoreboard` must be redeployed to take effect (owner approval). No database change. Teams playing 9-a-side.
 
 - **In review (14 Dec)**: Match page (match-hub) has a "change game" dropdown next to "All matches": it lists the team's games (date, opponent, H/A, score once played) and opens the chosen one on the same tab. Page change only, no database change. All teams.
