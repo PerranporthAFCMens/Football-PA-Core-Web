@@ -46,7 +46,7 @@ A change is not done until you have shown:
 ## 6. Release rules
 
 - `dev` reaches `main` only through the "Manual production release" workflow, after the required checks pass on the exact commit and the dummy match has been run.
-- Each release tags the previous production commit `prod-YYYY-MM-DD` for rollback.
+- Each release tags the previous production commit `prod-YYYY-MM-DD-HHMM` (UK time) for rollback.
 - No automatic promotion of any kind. The hourly promotion and the Perranporth 5-minute sync stay disabled.
 
 ## 7. Honesty rules
