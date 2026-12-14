@@ -4,6 +4,8 @@ Read this file and AI_WORKING_RULES.md at the start of every session. Anything n
 
 ## Where we are (6 Oct 2026)
 
+- **In review (14 Dec)**: Live Score now knows the three 9-a-side formations added to Match Centre in #63 (3-4-1, 2-4-2, 4-3-1), so it can place players on the public pitch for them. New smoke check fails if the two formation lists ever differ. Edge function `team-scoreboard` must be redeployed to take effect (owner approval). No database change. Teams playing 9-a-side.
+
 - **In review (6 Dec)**: Restore the production commit history on a branch from dev while keeping the reviewed #60 code exactly as-is. This unblocks the fast-forward gate once the owner merges using a merge commit and verifies the exact dev tip. No live change or Supabase deployment. Release includes prior work for Perranporth 1st Team and Dynamos Girls U10.
 
 - **In review (6 Dec)**: Reconciled the direct-to-main Live Score sharing/starting-lineup fixes back onto dev while preserving the Dynamos/all-team public lineup change. This supersedes conflicted PR #59. No database schema change.
