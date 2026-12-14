@@ -171,3 +171,15 @@ if(!homeSettings.includes('id="homeShortcut1"')||!homeSettings.includes('id="hom
 if(!home.includes('result-score')||!home.includes('venue-result'))fail('index.html','Home score/venue layout classes missing');
 if(!sharedUi.includes('Home polish v6')||!sharedUi.includes('.result-score')||!sharedUi.includes('.hero-match:before'))fail('core-ui.css','Home visual polish missing');
 if(failed)process.exit(1);
+
+// Match Centre and the public Live Score keep separate formation lists. They must list the same formations
+// with the same positions, or Live Score cannot place players for a formation only Match Centre knows.
+{
+  const forms=t=>Object.fromEntries([...t.matchAll(/'(\d-\d(?:-\d)*)':\[(.*?)\]/g)].map(m=>[m[1],[...m[2].matchAll(/k:'(\w+)'/g)].map(x=>x[1]).sort().join(',')]));
+  const mc=forms(fs.readFileSync('match-centre.html','utf8'));
+  const sb=forms(fs.readFileSync('supabase/functions/team-scoreboard/index.ts','utf8'));
+  for(const k of new Set([...Object.keys(mc),...Object.keys(sb)])){
+    if(mc[k]!==sb[k])fail('team-scoreboard/index.ts',`formation ${k} differs from Match Centre (or is missing from one of them)`);
+  }
+  if(failed)process.exit(1);
+}
