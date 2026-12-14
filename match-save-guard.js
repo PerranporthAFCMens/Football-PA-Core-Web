@@ -13,6 +13,9 @@
   - Retries automatically every 10 seconds and when the phone comes back online.
   - Blocks switching match or resetting the match while anything is unsaved.
   - Warns before the page is closed with unsaved changes.
+  - Also keeps unsaved goals, cards and subs on the phone itself, so they
+    are sent when Match Centre is opened again, even if the phone closed
+    the page in the meantime (for example while switching to WhatsApp).
 
   Loaded by match-centre.html after its main script. It wraps the existing
   save functions; it does not change how successful saves work.
@@ -35,6 +38,58 @@
     saveLineupPositions: saveLineupPositions,
     render: render
   };
+
+  // Unsaved goals, cards and subs, kept on the phone per match: { fixtureId: { events: {id: event}, subs: {id: sub} } }
+  const STORE = 'fpa-unsaved-v1';
+  function readStore() { try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (_) { return {}; } }
+  function writeStore(s) { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (_) {} }
+  function currentFixtureId() { return (typeof fixture !== 'undefined' && fixture && fixture.id) ? String(fixture.id) : ''; }
+  function remember(kind, fixtureId, id, data) {
+    if (!fixtureId || !id) return;
+    const s = readStore();
+    s[fixtureId] = s[fixtureId] || { events: {}, subs: {} };
+    s[fixtureId][kind][id] = data;
+    writeStore(s);
+  }
+  function forget(kind, fixtureId, id) {
+    const s = readStore();
+    if (!s[fixtureId] || !s[fixtureId][kind] || !s[fixtureId][kind][id]) return;
+    delete s[fixtureId][kind][id];
+    if (!Object.keys(s[fixtureId].events).length && !Object.keys(s[fixtureId].subs).length) delete s[fixtureId];
+    writeStore(s);
+  }
+  function eventCopy(ev) {
+    return { id: ev.id, type: ev.type, player_id: ev.player_id || null, related_player_id: ev.related_player_id || null,
+      minute: ev.minute, stoppage_minute: ev.stoppage_minute, team_side: ev.team_side, zone: ev.zone || null,
+      details: ev.details || {}, text: ev.text || '' };
+  }
+  function subCopy(s) {
+    return { id: s.id, player_off_id: s.player_off_id, player_on_id: s.player_on_id, minute: s.minute, stoppage_minute: s.stoppage_minute };
+  }
+
+  // Send anything this phone still holds for the open match (left over from a page that was closed before it saved)
+  async function replayStored() {
+    const f = currentFixtureId();
+    const saved = f && readStore()[f];
+    if (!saved) return;
+    let sent = false;
+    for (const ev of Object.values(saved.events || {})) {
+      try { await orig.persistMatchEvent(ev); forget('events', f, ev.id); sent = true; }
+      catch (err) {
+        addPending('event:' + ev.id, () => orig.persistMatchEvent(ev).then(r => { forget('events', f, ev.id); return r; }));
+        showBanner(errorText(err));
+      }
+    }
+    for (const sub of Object.values(saved.subs || {})) {
+      try { await orig.persistSubstitutions([sub]); forget('subs', f, sub.id); sent = true; }
+      catch (err) {
+        addPending('subs:' + sub.id, () => orig.persistSubstitutions([sub]).then(r => { forget('subs', f, sub.id); return r; }));
+        showBanner(errorText(err));
+      }
+    }
+    // Show what the server now holds, including what was just sent
+    if (sent && !hasUnsaved()) { await orig.loadMatch(); render(); }
+  }
 
   function hasUnsaved() { return pending.length > 0 || runtimeFailed; }
 
@@ -116,13 +171,16 @@
 
   // Goals, cards and edits
   window.persistMatchEvent = async function (ev) {
+    const f = currentFixtureId();
     try {
       const result = await orig.persistMatchEvent(ev);
       ev.unsaved = false;
+      forget('events', f, ev.id);
       return result;
     } catch (err) {
       ev.unsaved = true;
-      addPending('event:' + ev.id, () => orig.persistMatchEvent(ev).then(r => { ev.unsaved = false; return r; }));
+      remember('events', f, ev.id, eventCopy(ev));
+      addPending('event:' + ev.id, () => orig.persistMatchEvent(ev).then(r => { ev.unsaved = false; forget('events', f, ev.id); return r; }));
       showBanner(errorText(err));
       render();
       return null;
@@ -135,14 +193,18 @@
       const ids = (subs || []).map(s => s.id).filter(Boolean);
       (state?.events || []).forEach(e => { if (ids.includes(e.id)) e.unsaved = flag; });
     };
+    const f = currentFixtureId();
+    const forgetAll = () => (subs || []).forEach(s => forget('subs', f, s.id));
     try {
       const result = await orig.persistSubstitutions(subs);
       markEvents(false);
+      forgetAll();
       return result;
     } catch (err) {
       markEvents(true);
+      (subs || []).forEach(s => { if (s && s.id) remember('subs', f, s.id, subCopy(s)); });
       const key = 'subs:' + (subs || []).map(s => s.id).join(',');
-      addPending(key, () => orig.persistSubstitutions(subs).then(r => { markEvents(false); return r; }));
+      addPending(key, () => orig.persistSubstitutions(subs).then(r => { markEvents(false); forgetAll(); return r; }));
       showBanner(errorText(err));
       render();
       return null;
@@ -169,7 +231,17 @@
   };
 
   // Deletes: put the score back if the delete did not reach the server
+  function dropPending(match) {
+    for (let i = pending.length - 1; i >= 0; i--) if (match(pending[i].key)) pending.splice(i, 1);
+    showBanner();
+  }
   window.deletePersistedEvent = async function (ev) {
+    if (ev && ev.unsaved) {
+      // It never reached the server: forget it here, or a later retry would bring it back
+      dropPending(k => k === 'event:' + ev.id);
+      forget('events', currentFixtureId(), ev.id);
+      return null;
+    }
     try { return await orig.deletePersistedEvent(ev); }
     catch (err) {
       eventGoalDelta(ev, +1);
@@ -181,6 +253,13 @@
     }
   };
   window.deletePersistedSubstitution = async function (sub) {
+    const id = sub && sub.id;
+    if (id && pending.some(p => p.key.startsWith('subs:') && p.key.slice(5).split(',').includes(id))) {
+      // It never reached the server: forget it here, or a later retry would bring it back
+      dropPending(k => k.startsWith('subs:') && k.slice(5).split(',').includes(id));
+      forget('subs', currentFixtureId(), id);
+      return null;
+    }
     try { return await orig.deletePersistedSubstitution(sub); }
     catch (err) {
       render();
@@ -198,7 +277,9 @@
   };
   window.loadMatch = async function () {
     if (hasUnsaved()) return;
-    return orig.loadMatch.apply(this, arguments);
+    const result = await orig.loadMatch.apply(this, arguments);
+    await replayStored();
+    return result;
   };
 
   // Mark unsaved rows in the event feed
@@ -234,6 +315,9 @@
   }
   guardControl('fixtureSelect');
   guardControl('resetBtn');
+
+  // If the match had already loaded before this guard started, send anything left over now
+  if (currentFixtureId() && typeof state !== 'undefined' && state) replayStored();
 
   // Retry every 10 seconds, and as soon as the phone is back online
   setInterval(() => { if (hasUnsaved()) retryAll(); }, 10000);
